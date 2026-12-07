@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+    print-test.html
+    standalone page used by run-print-test.js to prove that browser printing keeps a long,
+    two column cv with a colored sidebar intact: sidebar color on every page, selectable text,
+    and no entry cut in half across a page break.
+    the real cv templates in part 5 must keep these same print rules.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Print test cv</title>
+<style>
+    /* page rules, margin 0 so the sidebar color reaches the page edge */
+    @page { margin: 0 }
+    html, body { margin: 0; padding: 0 }
+    body { font: 14px/1.5 "Helvetica Neue", Arial, sans-serif; color: #1A211D }
+
+    /* the cv sheet, the sidebar is a hard stop gradient so it repeats on every printed page */
+    .cv {
+        display: flex;
+        min-height: 100vh;
+        background: linear-gradient(to right, #1F5C46 0 34%, #FFFFFF 34% 100%);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* sidebar column */
+    .side { width: 34%; box-sizing: border-box; padding: 40px 24px; color: #FFFFFF }
+
+    /* main column */
+    .main { flex: 1; box-sizing: border-box; padding: 40px 40px 40px 32px }
+    h1 { margin: 0 0 4px; font-size: 30px; color: #1F5C46 }
+    h2 { margin: 24px 0 8px; font-size: 16px; color: #1F5C46; border-bottom: 1px solid #DCE2DC; break-after: avoid }
+
+    /* one experience entry, never split across pages */
+    .entry { break-inside: avoid; margin-bottom: 14px }
+    .entry strong { display: block }
+</style>
+</head>
+<body>
+<div class="cv">
+    <!-- sidebar -->
+    <aside class="side">
+        <h3>Skills</h3>
+        <p>JavaScript<br>React<br>CSS<br>Accessibility</p>
+        <h3>Languages</h3>
+        <p>Bangla<br>English</p>
+    </aside>
+    <!-- main column -->
+    <main class="main">
+        <h1>Nadia Rahman</h1>
+        <div>Frontend developer · Dhaka · nadia@example.com</div>
+        <h2>Experience</h2>
+        <script>
+            // builds enough entries to run past one page
+            const entries = []
+            for (let i = 1; i <= 13; i++) {
+                entries.push(`<div class="entry"><strong>Role number ${i}, Example Company ${i}</strong>Built and shipped interface work for product team ${i}. Improved page speed, wrote tests, mentored two junior developers and documented the design system so other teams could reuse it without asking for help.</div>`)
+            }
+            document.querySelector(".main").insertAdjacentHTML("beforeend", entries.join(""))
+        </script>
+    </main>
+</div>
+</body>
+</html>

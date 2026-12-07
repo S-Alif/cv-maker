@@ -1,0 +1,161 @@
+# openCV
+
+A free, open source CV maker that runs entirely in your browser. You fill in your details once, build as many CVs as you like, and print them to PDF. There is no account, no server and no database. Everything you enter stays on your device.
+
+openCV is free to use. If you find it offered anywhere for money, it did not come from the author. The free notice in the footer is part of the app on purpose.
+
+## Contents
+
+- [openCV](#opencv)
+  - [Contents](#contents)
+  - [Status](#status)
+  - [Requirements](#requirements)
+  - [Getting started](#getting-started)
+  - [Settings you need to edit](#settings-you-need-to-edit)
+  - [Scripts](#scripts)
+  - [Project structure](#project-structure)
+  - [Pages and routes](#pages-and-routes)
+  - [Colors and fonts](#colors-and-fonts)
+  - [Adding a page](#adding-a-page)
+  - [Hosting](#hosting)
+  - [Code style](#code-style)
+  - [More documentation](#more-documentation)
+
+## Status
+
+The app is under development. What exists today:
+
+- the app shell: public and app layouts, route table, design colors, free notice
+- an empty page for every route
+- the data layer: schemas, browser storage, backup export and restore
+- a print test that checks PDF output
+
+Profile editing, CV editing, templates and PDF export are not built yet.
+
+## Requirements
+
+- Node 22.22.0 or newer
+- npm
+- For the print test only, Chromium for Playwright (`npx playwright install chromium`). The `pdftoppm` and `pdftotext` tools make it check more, and it skips those checks without them.
+
+## Getting started
+
+```
+git clone https://github.com/S-Alif/cv-maker.git .
+npm install
+npm run dev
+```
+
+The app opens at http://localhost:5173. Run `npm test` to check everything is working.
+
+## Settings you need to edit
+
+Open `lib/constants/SITE.js` and fill in:
+
+| Setting | What to put |
+|---|---|
+| `githubUrl` | the address of your GitHub repository. The footer notice links to it |
+| `siteUrl` | the address of your live site. Used for canonical links and the sitemap |
+| `name` | the product name. Change it here and the notice and titles follow |
+
+While `githubUrl` is empty, the notice shows "Get it on GitHub" as plain text instead of a broken link.
+
+The name "openCV" is also the name of a well known computer vision library. Pick a different name before you launch.
+
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | starts the development server |
+| `npm run build` | builds the static site into `build/client` |
+| `npm test` | runs the unit tests |
+| `npm run test:print` | prints a sample CV to PDF in Chromium and checks the result |
+
+## Project structure
+
+```
+app/                 pages and routing
+    root.jsx             html shell, skip link, error screen
+    routes.js            the route table
+    app.css              Tailwind, fonts and color tokens
+    routes/              one file per page
+components/          interface pieces, grouped by feature
+    layout/              public layout, app layout, free notice
+    ui/                  buttons and other shared controls
+lib/                 logic with no screens
+    constants/           SITE, ROUTES, SECTION_TYPES, STORAGE
+    validators/          Zod schemas for all saved data
+    storage/             browser storage and backup
+    utils/               small helpers: safe links, base64, file download
+tests/               unit tests and the print test
+docs/                detailed documentation
+```
+
+Rules for where things go:
+
+- No `src` folder.
+- Pages and components are `.jsx`. Everything else is `.js`.
+- File names are lowercase with dashes, such as `app-layout.jsx`. Constants files are UPPER_SNAKE_CASE, such as `SITE.js`.
+
+## Pages and routes
+
+Public pages are prerendered to HTML so search engines can read them. App pages run only in the browser and are marked `noindex`.
+
+| Page | Route | Rendering |
+|---|---|---|
+| Home | `/` | prerendered |
+| Templates | `/templates` and `/templates/:slug` | prerendered |
+| Guides | `/guides` and `/guides/:slug` | prerendered |
+| About | `/about` | prerendered |
+| Privacy | `/privacy` | prerendered |
+| Profile | `/app/profile` | browser only |
+| My CVs | `/app/cvs` | browser only |
+| CV editor | `/app/cvs/:cvId` | browser only |
+| Settings | `/app/settings` | browser only |
+| Not found | any other address | browser only |
+
+All path strings live in `lib/constants/ROUTES.js`.
+
+## Colors and fonts
+
+Every color is defined once in `app/app.css` and becomes a Tailwind class. The app is light only.
+
+| Class | Use |
+|---|---|
+| `bg-page`, `bg-panel`, `bg-soft`, `bg-desk` | backgrounds: page, cards, quiet areas, the desk behind the CV |
+| `border-hairline`, `border-edge` | dividers and form control borders |
+| `text-ink`, `text-ink-2`, `text-ink-3` | text, from strongest to quietest |
+| `bg-accent`, `bg-accent-dark`, `bg-tint` | the green accent, its hover state and its light tint |
+| `text-error`, `bg-note`, `text-note-ink` | errors and notes |
+| `bg-warm-page`, `text-warm-ink`, `text-warm-soft`, `border-warm-hairline` | the warmer set used on public pages |
+
+The interface uses Instrument Sans, and the home page headline uses Newsreader. Fonts are installed from Fontsource and served from your own site, so no request goes to Google.
+
+## Adding a page
+
+1. Create `app/routes/my-page.jsx` with a default component and a `meta` function.
+2. Add one line to `app/routes.js`, inside the public or the app layout.
+3. Add the path to `lib/constants/ROUTES.js`. A public page with a fixed address also goes in `PRERENDER_PATHS`.
+4. Pages under `/app` must return `{ name: "robots", content: "noindex" }` from `meta`.
+
+## Hosting
+
+The site builds to plain static files, so any static host works.
+
+1. Run `npm run build`.
+2. Upload the contents of `build/client`.
+3. Set the host's "not found" rule to serve `__spa-fallback.html`. Without it, refreshing an address such as `/app/cvs/some-id` shows a 404.
+
+## Code style
+
+- JavaScript only, no TypeScript.
+- 4 space indent, double quotes, no semicolons, no trailing commas.
+- A component with more than two props puts one prop per line. An object with more than one key puts one key per line.
+- Every file, function and component has a comment. In `.jsx` files, short comments mark the parts of a screen, such as "app bar" or "page content".
+
+## More documentation
+
+| Document | What it covers |
+|---|---|
+| [docs/storage.md](docs/storage.md) | what is saved in the browser, how to read and write it, and the backup file |
+| [docs/print-testing.md](docs/print-testing.md) | the PDF print test, its rules, and what to check by hand |
