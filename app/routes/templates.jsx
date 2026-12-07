@@ -1,6 +1,6 @@
 /**
  * templates.jsx
- * public page "CV templates". empty for now, built in part 8.
+ * public page "CV templates".
  */
 
 /**
@@ -21,7 +21,6 @@ export default function Templates() {
         <div className="mx-auto max-w-5xl px-6 py-8 md:px-12">
             {/* page heading */}
             <h1 className="font-display text-4xl">CV templates</h1>
-            <p className="mt-3 text-warm-soft">This page is built in part 8.</p>
         </div>
     )
 }

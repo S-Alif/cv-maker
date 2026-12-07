@@ -6,31 +6,32 @@ openCV is free to use. If you find it offered anywhere for money, it did not com
 
 ## Contents
 
-- [openCV](#opencv)
-  - [Contents](#contents)
-  - [Status](#status)
-  - [Requirements](#requirements)
-  - [Getting started](#getting-started)
-  - [Settings you need to edit](#settings-you-need-to-edit)
-  - [Scripts](#scripts)
-  - [Project structure](#project-structure)
-  - [Pages and routes](#pages-and-routes)
-  - [Colors and fonts](#colors-and-fonts)
-  - [Adding a page](#adding-a-page)
-  - [Hosting](#hosting)
-  - [Code style](#code-style)
-  - [More documentation](#more-documentation)
+- [Status](#status)
+- [Requirements](#requirements)
+- [Getting started](#getting-started)
+- [Settings you need to edit](#settings-you-need-to-edit)
+- [Scripts](#scripts)
+- [Project structure](#project-structure)
+- [Pages and routes](#pages-and-routes)
+- [Colors and fonts](#colors-and-fonts)
+- [Adding a page](#adding-a-page)
+- [Hosting](#hosting)
+- [Code style](#code-style)
+- [More documentation](#more-documentation)
 
 ## Status
 
 The app is under development. What exists today:
 
 - the app shell: public and app layouts, route table, design colors, free notice
-- an empty page for every route
+- an empty page for every route not listed below
 - the data layer: schemas, browser storage, backup export and restore
+- the master profile page, with every section type, autosave and undo
+- My CVs: create from a starting point, rename, duplicate, save a fixed copy, delete
+- the CV editor content panel: choose sections and entries, order them, reword text for one CV
 - a print test that checks PDF output
 
-Profile editing, CV editing, templates and PDF export are not built yet.
+The CV preview, templates and PDF export are not built yet.
 
 ## Requirements
 
@@ -41,7 +42,8 @@ Profile editing, CV editing, templates and PDF export are not built yet.
 ## Getting started
 
 ```
-git clone https://github.com/S-Alif/cv-maker.git .
+git clone <your repo url>
+cd cv-maker
 npm install
 npm run dev
 ```
@@ -80,10 +82,15 @@ app/                 pages and routing
     app.css              Tailwind, fonts and color tokens
     routes/              one file per page
 components/          interface pieces, grouped by feature
+    cvs/                 My CVs list and the CV editor content panel
     layout/              public layout, app layout, free notice
-    ui/                  buttons and other shared controls
+    profile/             the master profile editor and its dialog
+    ui/                  buttons, text fields, confirm dialog
 lib/                 logic with no screens
-    constants/           SITE, ROUTES, SECTION_TYPES, STORAGE
+    constants/           SITE, ROUTES, SECTION_TYPES, SECTION_FIELDS, STORAGE, CV_DEFAULTS
+    cv/                  CV creation, section and text edits, resolving a CV, undo state
+    hooks/               React hooks
+    profile/             profile editing logic, undo state, example data
     validators/          Zod schemas for all saved data
     storage/             browser storage and backup
     utils/               small helpers: safe links, base64, file download
@@ -157,5 +164,7 @@ The site builds to plain static files, so any static host works.
 
 | Document | What it covers |
 |---|---|
+| [docs/cvs.md](docs/cvs.md) | how a CV is stored, linked and fixed copies, text edits, undo, and how to change the editor |
+| [docs/profile.md](docs/profile.md) | the master profile editor: how it saves, undo, text rules, and how to change the form |
 | [docs/storage.md](docs/storage.md) | what is saved in the browser, how to read and write it, and the backup file |
 | [docs/print-testing.md](docs/print-testing.md) | the PDF print test, its rules, and what to check by hand |

@@ -1,10 +1,12 @@
 /**
  * app-profile.jsx
- * app page "Master profile".
+ * app page "Master profile": the one place to enter every detail a CV can use.
+ * the editor itself is the shared ProfileForm component.
  */
+import ProfileForm from "../../components/profile/profile-form.jsx"
 
 /**
- * page title for the browser tab
+ * page title for the browser tab, app pages are not indexed by search engines
  */
 export function meta() {
     return [
@@ -18,9 +20,9 @@ export function meta() {
  */
 export default function AppProfile() {
     return (
-        <div className="mx-auto max-w-5xl px-6 py-8">
-            {/* page heading */}
-            <h1 className="text-2xl font-medium">Master profile</h1>
+        <div className="mx-auto max-w-6xl px-6 py-8">
+            {/* profile editor */}
+            <ProfileForm />
         </div>
     )
 }

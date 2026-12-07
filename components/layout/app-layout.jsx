@@ -6,6 +6,7 @@
 import { NavLink, Outlet } from "react-router"
 import { SITE } from "../../lib/constants/SITE.js"
 import { ROUTES } from "../../lib/constants/ROUTES.js"
+import { ProfileProvider } from "../profile/profile-provider.jsx"
 import FreeNotice from "./free-notice.jsx"
 
 // main menu items, order is the order on screen
@@ -40,7 +41,9 @@ export default function AppLayout() {
             </header>
             {/* page content */}
             <main id="main-content" className="flex-1">
-                <Outlet />
+                <ProfileProvider>
+                    <Outlet />
+                </ProfileProvider>
             </main>
             {/* free notice footer */}
             <footer className="border-t border-hairline bg-panel px-6 py-3 text-ink-2">
