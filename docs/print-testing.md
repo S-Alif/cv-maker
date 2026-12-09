@@ -28,8 +28,11 @@ The command exits with 0 only when every check that ran passed.
 - The sidebar is a hard stop gradient on the CV sheet, so it repeats on every page.
 - `break-inside: avoid` on each entry, so no entry is cut across two pages.
 - `break-after: avoid` on section headings, so a heading never sits alone at the bottom of a page.
+- `box-decoration-break: clone` on padded columns, so the page margin repeats on every printed page. Template rules are listed in `docs/templates.md`.
 
 ## Last result
+
+The real Ledger and Margin templates were also printed from Chromium with a long CV: both split across pages with no cut entries, the margin repeated on every page, the Margin side color showed on every page, and the text was selectable. Firefox, Safari and Edge are still unchecked.
 
 On 2026-12-06 in headless Chromium: A4 passed and Letter passed.
 

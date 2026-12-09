@@ -78,10 +78,13 @@ export default function CvList() {
     if (status === "error") return <p role="alert" className="rounded-xl bg-note p-5 text-note-ink">{errorMessage}</p>
 
     return (
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-8">
             {/* heading and new CV button */}
             <div className="flex flex-wrap items-center gap-3">
-                <h1 className="flex-1 text-2xl font-medium">My CVs</h1>
+                <div className="flex-1">
+                    <h1 className="text-3xl font-medium">My CVs</h1>
+                    <p className="mt-1 text-ink-2">{cvs.length === 1 ? "1 CV" : `${cvs.length} CVs`}, saved only in this browser.</p>
+                </div>
                 <Button onClick={() => setIsNewOpen(true)}>New CV</Button>
             </div>
             {/* notices */}
@@ -101,11 +104,12 @@ export default function CvList() {
             {cvs.length === 0 ? (
                 <p className="text-ink-2">You have no CVs yet. Choose New CV to make your first one.</p>
             ) : (
-                <ul className="m-0 flex list-none flex-col gap-4 p-0">
+                <ul className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
                     {cvs.map((cv) => (
                         <CvCard
                             key={cv.id}
                             cv={cv}
+                            profile={profile}
                             onRename={(target, name) => run(() => cvStore.put(renameCv(target, name.trim() || target.name)))}
                             onDuplicate={(target) =>
                                 run(() => cvStore.put(duplicateCv(target, { id: crypto.randomUUID(), name: `${target.name} copy`, now: Date.now() })))

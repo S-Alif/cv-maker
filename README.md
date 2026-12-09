@@ -28,10 +28,11 @@ The app is under development. What exists today:
 - the data layer: schemas, browser storage, backup export and restore
 - the master profile page, with every section type, autosave and undo
 - My CVs: create from a starting point, rename, duplicate, save a fixed copy, delete
-- the CV editor content panel: choose sections and entries, order them, reword text for one CV
+- the CV editor: choose sections and entries, order them, reword text for one CV
+- live preview, two templates (Ledger and Margin), thumbnails and print to PDF
 - a print test that checks PDF output
 
-The CV preview, templates and PDF export are not built yet.
+Photos, color and font controls, and more templates are not built yet.
 
 ## Requirements
 
@@ -82,13 +83,15 @@ app/                 pages and routing
     app.css              Tailwind, fonts and color tokens
     routes/              one file per page
 components/          interface pieces, grouped by feature
-    cvs/                 My CVs list and the CV editor content panel
+    cvs/                 My CVs list and the CV editor (content, preview, print)
+    templates/           the CV templates and the pieces they share
     layout/              public layout, app layout, free notice
     profile/             the master profile editor and its dialog
     ui/                  buttons, text fields, confirm dialog
 lib/                 logic with no screens
     constants/           SITE, ROUTES, SECTION_TYPES, SECTION_FIELDS, STORAGE, CV_DEFAULTS
-    cv/                  CV creation, section and text edits, resolving a CV, undo state
+    cv/                  CV creation, edits, resolving a CV, the document templates draw, undo state
+    templates/           theme values for templates
     hooks/               React hooks
     profile/             profile editing logic, undo state, example data
     validators/          Zod schemas for all saved data
@@ -164,6 +167,7 @@ The site builds to plain static files, so any static host works.
 
 | Document | What it covers |
 |---|---|
+| [docs/templates.md](docs/templates.md) | how a CV becomes a page, the document templates read, adding a template, print rules |
 | [docs/cvs.md](docs/cvs.md) | how a CV is stored, linked and fixed copies, text edits, undo, and how to change the editor |
 | [docs/profile.md](docs/profile.md) | the master profile editor: how it saves, undo, text rules, and how to change the form |
 | [docs/storage.md](docs/storage.md) | what is saved in the browser, how to read and write it, and the backup file |

@@ -24,7 +24,7 @@ export default function AppCvEditor() {
     const { cvId } = useParams()
 
     return (
-        <div className="mx-auto max-w-4xl px-6 py-8">
+        <div className="mx-auto max-w-[1760px] px-6 py-8 lg:px-10 lg:py-10">
             {/* CV editor */}
             <CvProvider
                 key={cvId}

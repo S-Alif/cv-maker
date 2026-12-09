@@ -26,7 +26,7 @@ export default function CvContentPanel() {
     const unusedSections = listUnusedSections(cv, profileState.profile)
 
     return (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-5">
             {/* placed sections */}
             {cv.sections.length === 0 ? <p className="text-ink-2">This CV has no sections yet. Add one below.</p> : null}
             {cv.sections.map((cvSection, index) => {

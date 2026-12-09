@@ -31,7 +31,7 @@ export default function ProfileDialog({ isOpen, onClose }) {
             ref={dialogRef}
             aria-label="Master profile"
             onClose={onClose}
-            className="m-auto h-[min(90vh,820px)] w-[min(1000px,96vw)] rounded-xl border border-hairline bg-page p-0 text-ink backdrop:bg-ink/50"
+            className="m-auto h-[min(92vh,900px)] w-[min(1280px,96vw)] rounded-xl border border-hairline bg-page p-0 text-ink backdrop:bg-ink/50"
         >
             <div className="flex h-full flex-col">
                 {/* dialog header */}

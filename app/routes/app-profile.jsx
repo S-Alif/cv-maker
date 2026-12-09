@@ -20,7 +20,7 @@ export function meta() {
  */
 export default function AppProfile() {
     return (
-        <div className="mx-auto max-w-6xl px-6 py-8">
+        <div className="mx-auto max-w-[1360px] px-6 py-8 lg:px-10 lg:py-10">
             {/* profile editor */}
             <ProfileForm />
         </div>

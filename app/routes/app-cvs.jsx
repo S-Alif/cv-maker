@@ -19,7 +19,7 @@ export function meta() {
  */
 export default function AppCvs() {
     return (
-        <div className="mx-auto max-w-5xl px-6 py-8">
+        <div className="mx-auto max-w-[1760px] px-6 py-8 lg:px-10 lg:py-10">
             {/* CV list */}
             <CvList />
         </div>
