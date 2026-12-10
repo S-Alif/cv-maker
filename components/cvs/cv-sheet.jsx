@@ -12,11 +12,12 @@ import { buildCvDocument } from "../../lib/cv/cv-document.js"
  * @param {{
  *   cv: object,
  *   profile: object | null,
- *   templateId?: string
- * }} props - templateId shows another template than the one the CV uses (template picker)
+ *   templateId?: string,
+ *   photoUrl?: string
+ * }} props - photoUrl is the address of the photo (see usePhotoUrl). templateId shows another template than the one the CV uses (template picker)
  */
-export default function CvSheet({ cv, profile, templateId }) {
-    const doc = useMemo(() => buildCvDocument(cv, profile), [cv, profile])
+export default function CvSheet({ cv, profile, templateId, photoUrl = "" }) {
+    const doc = useMemo(() => buildCvDocument(cv, profile, photoUrl), [cv, profile, photoUrl])
     const Template = getTemplate(templateId ?? cv.templateId).component
     return (
         <Template

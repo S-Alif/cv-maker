@@ -87,3 +87,59 @@ test("readable text color picks white on dark and dark on light", () => {
     assert.equal(pickReadableColor("#1F5C46"), "#FFFFFF")
     assert.equal(pickReadableColor("#F5E6A8"), "#1A211D")
 })
+
+// style and photo
+import { resetStyle, setPhotoField, setStyleField } from "../lib/cv/cv-edits.js"
+import { getPhotoImageId } from "../lib/cv/cv-resolve.js"
+import { setDefaultPhoto } from "../lib/profile/profile-edits.js"
+import { createTheme } from "../lib/templates/template-theme.js"
+import { cvSchema } from "../lib/validators/cv-schema.js"
+
+test("style edits change one field, reset keeps the paper size", () => {
+    const changed = setPageSize(setStyleField(cv, "accentColor", "#1E3A5F"), "Letter")
+    assert.equal(changed.style.accentColor, "#1E3A5F")
+    assert.equal(cv.style.accentColor, "#1F5C46")
+    const reset = resetStyle(setStyleField(changed, "marginMm", 30))
+    assert.equal(reset.style.marginMm, 18)
+    assert.equal(reset.style.accentColor, "#1F5C46")
+    assert.equal(reset.style.pageSize, "Letter")
+    assert.ok(cvSchema.safeParse(reset).success)
+})
+
+test("photo shows in the document only with an address and not when hidden", () => {
+    assert.equal(buildCvDocument(cv, profile).photo, null)
+    const withPhoto = buildCvDocument(cv, profile, "blob:x").photo
+    assert.equal(withPhoto.url, "blob:x")
+    assert.equal(withPhoto.shape, "circle")
+    assert.equal("imageId" in withPhoto, false)
+    assert.equal(buildCvDocument(setPhotoField(cv, "isHidden", true), profile, "blob:x").photo, null)
+})
+
+test("a linked CV falls back to the profile photo, a fixed copy does not", () => {
+    const withDefault = setDefaultPhoto(profile, "11111111-1111-4111-8111-111111111111")
+    assert.equal(getPhotoImageId(cv, withDefault), "11111111-1111-4111-8111-111111111111")
+    assert.equal(getPhotoImageId(setPhotoField(cv, "imageId", "22222222-2222-4222-8222-222222222222"), withDefault), "22222222-2222-4222-8222-222222222222")
+    assert.equal(getPhotoImageId(cv, null), null)
+    const fixed = createFixedCopy(cv, withDefault, { id: "f", name: "F", now: 2 })
+    assert.equal(getPhotoImageId(fixed, withDefault), "11111111-1111-4111-8111-111111111111")
+    assert.equal(getPhotoImageId({ ...fixed, photo: { ...fixed.photo, imageId: null } }, withDefault), null)
+})
+
+test("font stacks quote names and fall back by font type", () => {
+    assert.equal(createTheme({ ...cv.style, headingFont: "Lora" }).headingFont, "\"Lora\", serif")
+    assert.equal(createTheme({ ...cv.style, bodyFont: "Inter" }).bodyFont, "\"Inter\", sans-serif")
+    assert.equal(createTheme({ ...cv.style, bodyFont: "Unknown Font" }).bodyFont, "\"Unknown Font\", sans-serif")
+})
+
+// unused photos
+import { findUnusedImageIds } from "../lib/storage/unused-images.js"
+
+test("unused photos are those not used by the profile, a CV or a fixed copy snapshot", () => {
+    const [a, b, c, d] = ["a", "b", "c", "d"].map((letter) => letter.repeat(8) + "-1111-4111-8111-111111111111")
+    const withProfilePhoto = setDefaultPhoto(profile, a)
+    const withCvPhoto = setPhotoField(cv, "imageId", b)
+    const fixed = createFixedCopy(cv, setDefaultPhoto(profile, c), { id: "f", name: "F", now: 2 })
+    const images = [a, b, c, d].map((id) => ({ id }))
+    assert.deepEqual(findUnusedImageIds(withProfilePhoto, [withCvPhoto, { ...fixed, photo: { ...fixed.photo, imageId: null } }], images), [d])
+    assert.deepEqual(findUnusedImageIds(null, [], images), [a, b, c, d])
+})

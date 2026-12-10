@@ -30,9 +30,11 @@ The app is under development. What exists today:
 - My CVs: create from a starting point, rename, duplicate, save a fixed copy, delete
 - the CV editor: choose sections and entries, order them, reword text for one CV
 - live preview, two templates (Ledger and Margin), thumbnails and print to PDF
+- Settings: storage status, backup and restore, raw data download, remove unused photos, delete all data
+- the Style tab: accent color, 8 heading and 8 text fonts, size and spacing, photo upload
 - a print test that checks PDF output
 
-Photos, color and font controls, and more templates are not built yet.
+More templates and the public pages are not built yet.
 
 ## Requirements
 
@@ -84,6 +86,7 @@ app/                 pages and routing
     routes/              one file per page
 components/          interface pieces, grouped by feature
     cvs/                 My CVs list and the CV editor (content, preview, print)
+    settings/            the cards on the Settings page
     templates/           the CV templates and the pieces they share
     layout/              public layout, app layout, free notice
     profile/             the master profile editor and its dialog

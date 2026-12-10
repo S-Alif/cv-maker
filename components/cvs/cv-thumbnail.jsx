@@ -5,6 +5,8 @@
  */
 import CvSheet from "./cv-sheet.jsx"
 import ScaledSheet from "./scaled-sheet.jsx"
+import { getPhotoImageId } from "../../lib/cv/cv-resolve.js"
+import { usePhotoUrl } from "../../lib/hooks/use-photo-url.js"
 import { PAGE_SIZES } from "../../lib/constants/PAGE_SIZES.js"
 
 // how much of the paper is shown: the top of the first page only
@@ -20,6 +22,8 @@ const VISIBLE_HEIGHT_RATIO = 0.75
  * }} props - isFluid fills the width of the parent and shows the top of the first page (My CVs cards)
  */
 export default function CvThumbnail({ cv, profile, templateId, scale = 0.16, isFluid = false }) {
+    const photoUrl = usePhotoUrl(getPhotoImageId(cv, profile))
+
     // a linked CV cannot be drawn until the profile has loaded
     if (!cv.isFixed && !profile) return null
     const page = PAGE_SIZES[cv.style.pageSize]
@@ -37,6 +41,7 @@ export default function CvThumbnail({ cv, profile, templateId, scale = 0.16, isF
                         cv={cv}
                         profile={profile}
                         templateId={templateId}
+                        photoUrl={photoUrl}
                     />
                 </ScaledSheet>
             </div>
@@ -56,6 +61,7 @@ export default function CvThumbnail({ cv, profile, templateId, scale = 0.16, isF
                     cv={cv}
                     profile={profile}
                     templateId={templateId}
+                    photoUrl={photoUrl}
                 />
             </ScaledSheet>
         </div>

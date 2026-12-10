@@ -4,7 +4,7 @@
  * the main column sections come first, then the side column sections.
  */
 import { createTheme } from "../../lib/templates/template-theme.js"
-import { ContactLine, SectionBlock } from "./template-parts.jsx"
+import { ContactLine, PhotoFrame, SectionBlock } from "./template-parts.jsx"
 
 // colors that do not depend on the accent
 const TEXT_COLOR = "#1A211D"
@@ -39,15 +39,18 @@ export default function LedgerTemplate({ doc, style, page }) {
             }}
         >
             {/* header */}
-            {header.name || header.headline || header.contacts.length > 0 ? (
-                <header style={{ marginBottom: "6mm", borderBottom: `0.4mm solid ${theme.accent}`, paddingBottom: "3mm" }}>
-                    {header.name ? (
-                        <h1 style={{ margin: 0, fontFamily: theme.headingFont, fontWeight: 500, fontSize: "2.1em", lineHeight: 1.15, color: theme.accent }}>{header.name}</h1>
-                    ) : null}
-                    {header.headline ? <div style={{ fontSize: "1.15em" }}>{header.headline}</div> : null}
-                    <div style={{ color: MUTED_COLOR }}>
-                        <ContactLine contacts={header.contacts} />
+            {header.name || header.headline || header.contacts.length > 0 || doc.photo ? (
+                <header style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "6mm", marginBottom: "6mm", borderBottom: `0.4mm solid ${theme.accent}`, paddingBottom: "3mm" }}>
+                    <div>
+                        {header.name ? (
+                            <h1 style={{ margin: 0, fontFamily: theme.headingFont, fontWeight: 500, fontSize: "2.1em", lineHeight: 1.15, color: theme.accent }}>{header.name}</h1>
+                        ) : null}
+                        {header.headline ? <div style={{ fontSize: "1.15em" }}>{header.headline}</div> : null}
+                        <div style={{ color: MUTED_COLOR }}>
+                            <ContactLine contacts={header.contacts} />
+                        </div>
                     </div>
+                    {doc.photo ? <PhotoFrame photo={doc.photo} /> : null}
                 </header>
             ) : null}
             {/* sections */}

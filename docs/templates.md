@@ -61,6 +61,20 @@ The summary section hides its version name. Dates follow the section's `dateMode
 
 `CvPrintButton` draws one full size copy in a layer on the page body, sets the page to the CV's paper size with no browser margin, opens the print dialog and removes the copy afterwards. Print styles hide everything else. The CV name becomes the page title, which most browsers use as the PDF file name. See `docs/print-testing.md` for the checks.
 
-## Not included yet
+## Style and photo
 
-Photos are not drawn by the templates. The style controls (accent color, fonts, margins, spacing) use the saved defaults.
+The Style tab of the editor (`components/cvs/cv-style-panel.jsx`) changes `cv.style` (accent color, heading and text fonts, text size, line spacing, margin, side column width) and `cv.photo` (shape, size, crop, hidden). Every change goes through the CV's undo history.
+
+- `createTheme(style)` turns the style into the values templates use. Fonts come from `lib/constants/FONT_OPTIONS.js`.
+- The document has `photo`, which is null when there is no photo or it is hidden. Templates draw it with `PhotoFrame` from `template-parts.jsx`. Ledger puts it at the top right of the header, Margin at the top of the side column.
+- `usePhotoUrl(imageId)` turns a saved photo into an address the browser can draw. Pass the result to `CvSheet` as `photoUrl`.
+
+### Fonts
+
+Every font is self hosted with `@fontsource`. To add one: `npm install @fontsource/<name>`, add its `@import` lines in `app/app.css`, and add a line in `FONT_OPTIONS.js`. The browser downloads a font file only when a CV uses it.
+
+## Photos
+
+A photo chosen from the device is shrunk in the browser (`lib/utils/image-resize.js`, longest side 800 px, saved as JPEG) and stored in the `images` store. The original file is never kept, which also drops any location data inside it. The first photo chosen in a linked CV also becomes the master profile default photo, which linked CVs without their own photo use. A fixed copy keeps the photo it had when it was fixed.
+
+Replacing or removing a photo does not delete the old image from the store. Settings has a "Remove unused photos" button that deletes photos nothing uses.

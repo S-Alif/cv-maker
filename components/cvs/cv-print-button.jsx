@@ -12,13 +12,13 @@ import CvSheet from "./cv-sheet.jsx"
 import { PAGE_SIZES } from "../../lib/constants/PAGE_SIZES.js"
 
 /**
- * @param {{ cv: object, profile: object | null }} props
+ * @param {{ cv: object, profile: object | null, photoUrl?: string }} props
  */
-export default function CvPrintButton({ cv, profile }) {
+export default function CvPrintButton({ cv, profile, photoUrl = "" }) {
     const [isPrinting, setIsPrinting] = useState(false)
     const page = PAGE_SIZES[cv.style.pageSize]
 
-    // once the print copy is drawn: set the file name, print, then clean up
+    // once the print copy is drawn: set the file name, wait for the photo to be ready, print, then clean up
     useEffect(() => {
         if (!isPrinting) return
         const previousTitle = document.title
@@ -28,7 +28,8 @@ export default function CvPrintButton({ cv, profile }) {
         }
         document.title = cv.name
         window.addEventListener("afterprint", finish, { once: true })
-        window.print()
+        const photos = [...document.querySelectorAll(".cv-print-root img")]
+        Promise.all(photos.map((photo) => photo.decode().catch(() => {}))).then(() => window.print())
         return () => window.removeEventListener("afterprint", finish)
     }, [isPrinting, cv.name])
 
@@ -53,6 +54,7 @@ export default function CvPrintButton({ cv, profile }) {
                               <CvSheet
                                   cv={cv}
                                   profile={profile}
+                                  photoUrl={photoUrl}
                               />
                           </div>
                       </div>,

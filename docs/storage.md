@@ -16,6 +16,7 @@ Everything the app saves lives in IndexedDB in the person's own browser. Nothing
 | `lib/storage/with-storage.js` | `StorageError` and the `withStorage` wrapper |
 | `lib/storage/backup-format.js` | builds, reads, checks and summarizes a backup file. No database access |
 | `lib/storage/backup.js` | `exportBackup()`, `restoreBackup(backup)`, `exportRawDataText()` |
+| `lib/storage/unused-images.js` | `findUnusedImageIds(profile, cvs, images)`, photos nothing points to |
 | `lib/storage/broadcast.js` | tells other open tabs that something was saved |
 | `lib/storage/persistence.js` | asks the browser to keep the data, and reports usage |
 | `lib/utils/` | `safe-url.js`, `base64.js`, `download-file.js` |
@@ -66,6 +67,18 @@ A backup is one JSON file with photos included as base64.
 | `restoreBackup(backup)` | replaces the profile, CVs, templates and photos in one transaction. If it fails, the old data stays |
 
 Files over 60 million characters are refused. Every field is length checked by the schemas. Files from a newer version of the app are refused with a clear message.
+
+## Settings page
+
+`app/routes/app-settings.jsx` shows three cards from `components/settings/`:
+
+| Card | What it does |
+|---|---|
+| `storage-card.jsx` | last backup time, space used, whether the browser promised to keep the data |
+| `backup-card.jsx` | download a backup, or choose a file. A chosen file is checked and summarized first, then a confirmation replaces all data and the page reloads |
+| `data-care-card.jsx` | download raw data, remove unused photos, delete all data (with confirmation, then reload) |
+
+Unused photos are never offered for removal while any saved CV or photo is unreadable, because unreadable data might still use them.
 
 ## Other tabs and storage space
 

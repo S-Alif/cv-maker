@@ -6,7 +6,7 @@
  */
 import { createTheme } from "../../lib/templates/template-theme.js"
 import { pickReadableColor } from "../../lib/utils/color.js"
-import { ContactLine, SectionBlock } from "./template-parts.jsx"
+import { ContactLine, PhotoFrame, SectionBlock } from "./template-parts.jsx"
 
 // main column colors
 const TEXT_COLOR = "#1A211D"
@@ -55,6 +55,11 @@ export default function MarginTemplate({ doc, style, page }) {
                     color: sideText
                 }}
             >
+                {doc.photo ? (
+                    <div style={{ marginBottom: "6mm" }}>
+                        <PhotoFrame photo={doc.photo} />
+                    </div>
+                ) : null}
                 {header.contacts.length > 0 ? (
                     <section style={{ marginBottom: "5mm" }}>
                         <h2 style={{ margin: "0 0 2mm", fontFamily: theme.headingFont, fontWeight: 500, fontSize: "1.2em", breakAfter: "avoid" }}>Contact</h2>

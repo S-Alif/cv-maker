@@ -14,16 +14,18 @@ const variantClasses = {
  * @param {{
  *   variant?: "primary" | "secondary",
  *   type?: "button" | "submit",
+ *   isDisabled?: boolean,
  *   onClick?: () => void,
  *   children: import("react").ReactNode
  * }} props
  */
-export default function Button({ variant = "primary", type = "button", onClick, children }) {
+export default function Button({ variant = "primary", type = "button", isDisabled = false, onClick, children }) {
     return (
         <button
             type={type}
+            disabled={isDisabled}
             onClick={onClick}
-            className={`min-h-11 rounded-lg px-5 ${variantClasses[variant]}`}
+            className={`min-h-11 rounded-lg px-5 disabled:cursor-not-allowed disabled:opacity-50 ${variantClasses[variant]}`}
         >
             {children}
         </button>

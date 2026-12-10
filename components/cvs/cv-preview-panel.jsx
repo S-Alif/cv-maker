@@ -8,12 +8,14 @@ import { useId } from "react"
 import CvPrintButton from "./cv-print-button.jsx"
 import CvSheet from "./cv-sheet.jsx"
 import CvThumbnail from "./cv-thumbnail.jsx"
+import { usePhotoUrl } from "../../lib/hooks/use-photo-url.js"
 import ScaledSheet from "./scaled-sheet.jsx"
 import { useCv } from "./cv-provider.jsx"
 import { useProfile } from "../profile/profile-provider.jsx"
 import { TEMPLATES } from "../templates/template-registry.jsx"
 import { PAGE_SIZES } from "../../lib/constants/PAGE_SIZES.js"
 import { setPageSize, setTemplate } from "../../lib/cv/cv-edits.js"
+import { getPhotoImageId } from "../../lib/cv/cv-resolve.js"
 
 export default function CvPreviewPanel() {
     const { state, edit } = useCv()
@@ -21,6 +23,7 @@ export default function CvPreviewPanel() {
     const paperId = useId()
     const cv = state.cv
     const profile = profileState.profile
+    const photoUrl = usePhotoUrl(getPhotoImageId(cv, profile))
 
     // a linked CV cannot be drawn until the master profile has loaded
     if (!cv.isFixed && !profile) return <p role="status" className="text-ink-3">Loading preview</p>
@@ -76,6 +79,7 @@ export default function CvPreviewPanel() {
                 <CvPrintButton
                     cv={cv}
                     profile={profile}
+                    photoUrl={photoUrl}
                 />
             </div>
             {/* live preview */}
@@ -93,6 +97,7 @@ export default function CvPreviewPanel() {
                         <CvSheet
                             cv={cv}
                             profile={profile}
+                            photoUrl={photoUrl}
                         />
                     </ScaledSheet>
                 </div>

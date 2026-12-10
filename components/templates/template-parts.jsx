@@ -6,6 +6,36 @@
  * alone at the bottom of a page (breakAfter). see docs/templates.md.
  */
 
+// corner rounding for each photo shape
+const photoRadius = {
+    circle: "50%",
+    square: "0",
+    rounded: "12%",
+    arch: "50% 50% 0 0"
+}
+
+/**
+ * the photo, cropped to a square frame. cropXPercent and cropYPercent choose which part of
+ * a photo that is not square stays visible. alt is empty because the photo is decoration.
+ * @param {{ photo: { url: string, shape: string, sizeMm: number, cropXPercent: number, cropYPercent: number } }} props
+ */
+export function PhotoFrame({ photo }) {
+    return (
+        <img
+            src={photo.url}
+            alt=""
+            style={{
+                display: "block",
+                width: `${photo.sizeMm}mm`,
+                height: `${photo.sizeMm}mm`,
+                objectFit: "cover",
+                objectPosition: `${photo.cropXPercent}% ${photo.cropYPercent}%`,
+                borderRadius: photoRadius[photo.shape] ?? "0"
+            }}
+        />
+    )
+}
+
 /**
  * paragraphs and bullet lists of an entry
  * @param {{ blocks: object[] }} props
