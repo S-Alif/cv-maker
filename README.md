@@ -29,12 +29,13 @@ The app is under development. What exists today:
 - the master profile page, with every section type, autosave and undo
 - My CVs: create from a starting point, rename, duplicate, save a fixed copy, delete
 - the CV editor: choose sections and entries, order them, reword text for one CV
-- live preview, two templates (Ledger and Margin), thumbnails and print to PDF
+- live preview, six templates (Ledger, Column, Compact, Margin, Banner, Rail), thumbnails and print to PDF
+- public pages: Home, Templates gallery with real examples, a page for each template, About, Privacy
 - Settings: storage status, backup and restore, raw data download, remove unused photos, delete all data
 - the Style tab: accent color, 8 heading and 8 text fonts, size and spacing, photo upload
 - a print test that checks PDF output
 
-More templates and the public pages are not built yet.
+More templates and the guides are not built yet.
 
 ## Requirements
 
@@ -86,6 +87,7 @@ app/                 pages and routing
     routes/              one file per page
 components/          interface pieces, grouped by feature
     cvs/                 My CVs list and the CV editor (content, preview, print)
+    public/              pieces of the public pages (template examples, page frame)
     settings/            the cards on the Settings page
     templates/           the CV templates and the pieces they share
     layout/              public layout, app layout, free notice
@@ -170,6 +172,7 @@ The site builds to plain static files, so any static host works.
 
 | Document | What it covers |
 |---|---|
+| [docs/public-pages.md](docs/public-pages.md) | the public pages, template pages, where to change wording |
 | [docs/templates.md](docs/templates.md) | how a CV becomes a page, the document templates read, adding a template, print rules |
 | [docs/cvs.md](docs/cvs.md) | how a CV is stored, linked and fixed copies, text edits, undo, and how to change the editor |
 | [docs/profile.md](docs/profile.md) | the master profile editor: how it saves, undo, text rules, and how to change the form |

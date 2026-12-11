@@ -1,34 +1,39 @@
 /**
  * new-cv-dialog.jsx
- * asks for a name and a starting point, then hands them to the page to create the CV.
+ * asks for a name, a starting point and a template, then hands them to the page to create the CV.
  * built on the native <dialog> element so focus stays inside and Escape closes it.
  */
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import Button from "../ui/button.jsx"
 import TextField from "../ui/text-field.jsx"
-import { STARTING_POINTS } from "../../lib/constants/CV_DEFAULTS.js"
+import { DEFAULT_TEMPLATE_ID, STARTING_POINTS } from "../../lib/constants/CV_DEFAULTS.js"
+import { TEMPLATE_CATALOG } from "../../lib/constants/TEMPLATE_CATALOG.js"
 
 /**
  * @param {{
  *   isOpen: boolean,
- *   onCreate: (name: string, startingPointId: string) => void,
+ *   initialTemplateId?: string,
+ *   onCreate: (name: string, startingPointId: string, templateId: string) => void,
  *   onCancel: () => void
- * }} props
+ * }} props - initialTemplateId is the template chosen when the dialog opens
  */
-export default function NewCvDialog({ isOpen, onCreate, onCancel }) {
+export default function NewCvDialog({ isOpen, initialTemplateId = DEFAULT_TEMPLATE_ID, onCreate, onCancel }) {
     const dialogRef = useRef(null)
     const [name, setName] = useState("")
     const [startingPointId, setStartingPointId] = useState("experienced")
+    const [templateId, setTemplateId] = useState(initialTemplateId)
+    const selectId = useId()
 
     // open or close the native dialog to match isOpen, and start each time with a clean name
     useEffect(() => {
         const dialog = dialogRef.current
         if (isOpen && !dialog.open) {
             setName("")
+            setTemplateId(initialTemplateId)
             dialog.showModal()
         }
         if (!isOpen && dialog.open) dialog.close()
-    }, [isOpen])
+    }, [isOpen, initialTemplateId])
 
     return (
         <dialog
@@ -44,7 +49,7 @@ export default function NewCvDialog({ isOpen, onCreate, onCancel }) {
                 className="flex flex-col gap-5"
                 onSubmit={(event) => {
                     event.preventDefault()
-                    onCreate(name.trim() || "Untitled CV", startingPointId)
+                    onCreate(name.trim() || "Untitled CV", startingPointId, templateId)
                 }}
             >
                 <h2 className="text-lg font-semibold">New CV</h2>
@@ -75,6 +80,21 @@ export default function NewCvDialog({ isOpen, onCreate, onCancel }) {
                         </label>
                     ))}
                 </fieldset>
+                {/* template */}
+                <div className="flex flex-col gap-2">
+                    <label htmlFor={selectId} className="font-medium">Template</label>
+                    <select
+                        id={selectId}
+                        value={templateId}
+                        onChange={(event) => setTemplateId(event.target.value)}
+                        className="min-h-11 rounded-lg border border-edge bg-panel px-3"
+                    >
+                        {TEMPLATE_CATALOG.map((template) => (
+                            <option key={template.id} value={template.id}>{template.name}{template.type === "ats" ? " (for application systems)" : ""}</option>
+                        ))}
+                    </select>
+                    <p className="text-ink-3">You can change it later.</p>
+                </div>
                 {/* answers */}
                 <div className="flex justify-end gap-3">
                     <Button variant="secondary" onClick={onCancel}>Cancel</Button>

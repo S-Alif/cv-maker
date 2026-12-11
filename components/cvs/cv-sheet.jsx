@@ -13,17 +13,18 @@ import { buildCvDocument } from "../../lib/cv/cv-document.js"
  *   cv: object,
  *   profile: object | null,
  *   templateId?: string,
- *   photoUrl?: string
- * }} props - photoUrl is the address of the photo (see usePhotoUrl). templateId shows another template than the one the CV uses (template picker)
+ *   photoUrl?: string,
+ *   pageCount?: number
+ * }} props - pageCount makes the sheet exactly that many pages tall, so colored columns and strips run to the end of the last printed page. photoUrl is the address of the photo (see usePhotoUrl). templateId shows another template than the one the CV uses (template picker)
  */
-export default function CvSheet({ cv, profile, templateId, photoUrl = "" }) {
+export default function CvSheet({ cv, profile, templateId, photoUrl = "", pageCount = 1 }) {
     const doc = useMemo(() => buildCvDocument(cv, profile, photoUrl), [cv, profile, photoUrl])
     const Template = getTemplate(templateId ?? cv.templateId).component
     return (
         <Template
             doc={doc}
             style={cv.style}
-            page={PAGE_SIZES[cv.style.pageSize]}
+            page={{ widthMm: PAGE_SIZES[cv.style.pageSize].widthMm, heightMm: PAGE_SIZES[cv.style.pageSize].heightMm * pageCount }}
         />
     )
 }

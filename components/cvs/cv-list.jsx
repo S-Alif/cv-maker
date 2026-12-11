@@ -5,6 +5,7 @@
  * shows notices for CVs that cannot be read, an empty master profile and the last backup time.
  */
 import { useCallback, useEffect, useState } from "react"
+import { useSearchParams } from "react-router"
 import Button from "../ui/button.jsx"
 import ConfirmDialog from "../ui/confirm-dialog.jsx"
 import LinkButton from "../ui/link-button.jsx"
@@ -13,6 +14,7 @@ import NewCvDialog from "./new-cv-dialog.jsx"
 import { useProfile } from "../profile/profile-provider.jsx"
 import { META_KEYS } from "../../lib/constants/STORAGE.js"
 import { ROUTES } from "../../lib/constants/ROUTES.js"
+import { TEMPLATE_CATALOG } from "../../lib/constants/TEMPLATE_CATALOG.js"
 import { SECTION_TYPES } from "../../lib/constants/SECTION_TYPES.js"
 import { createCv, createFixedCopy, duplicateCv } from "../../lib/cv/cv-factory.js"
 import { renameCv } from "../../lib/cv/cv-edits.js"
@@ -31,8 +33,12 @@ export default function CvList() {
     const [errorMessage, setErrorMessage] = useState("")
     const [lastBackupAt, setLastBackupAt] = useState(null)
 
+    // a link like /app/cvs?template=margin opens the New CV dialog with that template chosen
+    const [searchParams, setSearchParams] = useSearchParams()
+    const requestedTemplateId = TEMPLATE_CATALOG.find((template) => template.id === searchParams.get("template"))?.id
+
     // dialogs
-    const [isNewOpen, setIsNewOpen] = useState(false)
+    const [isNewOpen, setIsNewOpen] = useState(requestedTemplateId !== undefined)
     const [cvToDelete, setCvToDelete] = useState(null)
 
     // reads every CV, newest change first
@@ -131,10 +137,15 @@ export default function CvList() {
             {/* dialogs */}
             <NewCvDialog
                 isOpen={isNewOpen}
-                onCancel={() => setIsNewOpen(false)}
-                onCreate={(name, startingPointId) => {
+                initialTemplateId={requestedTemplateId}
+                onCancel={() => {
                     setIsNewOpen(false)
-                    run(() => cvStore.put(createCv(profile, { id: crypto.randomUUID(), name, startingPointId, now: Date.now() })))
+                    setSearchParams({})
+                }}
+                onCreate={(name, startingPointId, templateId) => {
+                    setIsNewOpen(false)
+                    setSearchParams({})
+                    run(() => cvStore.put(createCv(profile, { id: crypto.randomUUID(), name, startingPointId, templateId, now: Date.now() })))
                 }}
             />
             <ConfirmDialog

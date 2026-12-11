@@ -143,3 +143,23 @@ test("unused photos are those not used by the profile, a CV or a fixed copy snap
     assert.deepEqual(findUnusedImageIds(withProfilePhoto, [withCvPhoto, { ...fixed, photo: { ...fixed.photo, imageId: null } }], images), [d])
     assert.deepEqual(findUnusedImageIds(null, [], images), [a, b, c, d])
 })
+
+// templates
+import { mixWithWhite } from "../lib/utils/color.js"
+import { TEMPLATE_CATALOG } from "../lib/constants/TEMPLATE_CATALOG.js"
+
+test("a new CV can start with any template, and defaults to ledger", () => {
+    assert.equal(createCv(profile, { id: "a", name: "A", startingPointId: "blank", now: 1 }).templateId, "ledger")
+    assert.equal(createCv(profile, { id: "b", name: "B", startingPointId: "blank", templateId: "rail", now: 1 }).templateId, "rail")
+})
+
+test("mixWithWhite lightens toward white", () => {
+    assert.equal(mixWithWhite("#1F5C46", 0), "#1F5C46")
+    assert.equal(mixWithWhite("#1F5C46", 1), "#FFFFFF")
+    assert.equal(mixWithWhite("#000000", 0.5), "#808080")
+})
+
+test("catalog has six templates with a valid type each", () => {
+    assert.equal(TEMPLATE_CATALOG.length, 6)
+    assert.ok(TEMPLATE_CATALOG.every((template) => ["ats", "designed"].includes(template.type) && template.details.length > 0))
+})

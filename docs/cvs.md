@@ -10,7 +10,7 @@ A CV does not hold its own copy of your details. It holds choices that point int
 | `app/routes/app-cv-editor.jsx` | the editor page. `CvProvider` is keyed by id so each CV starts clean |
 | `components/cvs/cv-list.jsx` | loads all CVs, create, rename, duplicate, fixed copy, delete, notices |
 | `components/cvs/cv-card.jsx` | one card of the grid, with a large thumbnail |
-| `components/cvs/new-cv-dialog.jsx` | name and starting point |
+| `components/cvs/new-cv-dialog.jsx` | name, starting point and template. `/app/cvs?template=<id>` opens it with a template chosen |
 | `components/cvs/cv-provider.jsx` | loads one CV, autosaves, `useCv()` gives access |
 | `components/cvs/cv-editor-screen.jsx` | loading and error states, header, content (about 40%) and preview (about 60%) side by side, a switch on phones, profile dialog |
 | `components/cvs/cv-header.jsx` | name, save status, undo, redo, "Edit master profile" |

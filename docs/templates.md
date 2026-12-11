@@ -27,10 +27,15 @@ The summary section hides its version name. Dates follow the section's `dateMode
 
 | Path | What it is |
 |---|---|
-| `components/templates/template-registry.jsx` | the list of templates and `getTemplate` |
+| `lib/constants/TEMPLATE_CATALOG.js` | the facts and wording of every template |
+| `components/templates/template-registry.jsx` | the catalog plus components, and `getTemplate` |
 | `components/templates/ledger-template.jsx` | Ledger: one column, for application systems |
+| `components/templates/column-template.jsx` | Column: one column, dates in a left gutter, for application systems |
+| `components/templates/compact-template.jsx` | Compact: tight one column, skills on one line, for application systems |
 | `components/templates/margin-template.jsx` | Margin: colored side column |
-| `components/templates/template-parts.jsx` | shared pieces: entry, section, contact line, text blocks |
+| `components/templates/banner-template.jsx` | Banner: colored band on top, two columns |
+| `components/templates/rail-template.jsx` | Rail: colored strip on the edge, headings in a label column |
+| `components/templates/template-parts.jsx` | shared pieces: entry, section, contact line, text blocks. A section can place its heading on top or in a left label column, and an entry can put its dates inline or in a left gutter |
 | `lib/templates/template-theme.js` | turns the CV style into values for inline styles |
 | `lib/utils/color.js` | picks white or dark text for a colored background |
 | `lib/constants/PAGE_SIZES.js` | A4 and Letter in millimetres |
@@ -44,7 +49,7 @@ The summary section hides its version name. Dates follow the section's `dateMode
 ## Adding a template
 
 1. Create `components/templates/your-name-template.jsx`. Props: `doc`, `style`, `page`. Use `createTheme(style)` for colors, fonts and sizes, and the parts from `template-parts.jsx`.
-2. Add it to `TEMPLATES` in `template-registry.jsx` with a permanent `id`. The id is saved inside CVs, so never rename it.
+2. Add its facts (permanent `id`, name, type, wording) to `lib/constants/TEMPLATE_CATALOG.js` and its component to `components` in `template-registry.jsx`. The id is saved inside CVs and used in the page address, so never rename it. The public page `/templates/<id>` appears on its own.
 3. Print it and check the rules below.
 
 ## Rules every template keeps
@@ -55,11 +60,12 @@ The summary section hides its version name. Dates follow the section's `dateMode
 - Entries use `breakInside: "avoid"` and headings use `breakAfter: "avoid"` (already done by `template-parts.jsx`).
 - A colored side column is a hard stop gradient on the sheet, with `printColorAdjust: "exact"`, so it repeats on every page.
 - Text on a colored background uses `pickReadableColor`, because the accent color can be anything.
+- Keep the reading order sensible for software: heading before its entries, an entry's text before its dates. When the layout needs a different visual order, place items with grid columns instead of reordering the markup (`template-parts.jsx` does this for the gutter and label column layouts).
 - Links are drawn only when the document marks them safe. Do not read raw values.
 
 ## Printing
 
-`CvPrintButton` draws one full size copy in a layer on the page body, sets the page to the CV's paper size with no browser margin, opens the print dialog and removes the copy afterwards. Print styles hide everything else. The CV name becomes the page title, which most browsers use as the PDF file name. See `docs/print-testing.md` for the checks.
+`CvPrintButton` draws one full size copy in a layer on the page body, sets the page to the CV's paper size with no browser margin, counts the pages the CV needs and makes the copy exactly that many pages tall, so a colored side column, band tint or edge strip runs to the end of the last page. Then it opens the print dialog and removes the copy afterwards. Print styles hide everything else. The CV name becomes the page title, which most browsers use as the PDF file name. See `docs/print-testing.md` for the checks.
 
 ## Style and photo
 
