@@ -95,8 +95,8 @@ Links must pass `isSafeUrl` (https, http, mailto or tel only). The schemas enfor
 |---|---|
 | Database name | `cv-maker`. Fixed, so renaming the product never hides saved data |
 | Accent color | `#1F5C46` |
-| Fonts | headings Fraunces, body Source Sans 3 |
-| Page | A4, 18 mm margin, 10.5 pt text, line spacing 1.4, side column 34 percent |
+| Fonts | not chosen by the person, each template has its own. `headingFont` and `bodyFont` stay in the saved style for older CVs |
+| Page | A4, 16 mm margin, 9.5 pt text, line spacing 1.4, side column 34 percent |
 | Entries per section | 200 |
 | Custom sections | 50 |
 | CVs and photos in one backup | 500 each |

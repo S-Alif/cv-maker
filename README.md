@@ -29,10 +29,10 @@ The app is under development. What exists today:
 - the master profile page, with every section type, autosave and undo
 - My CVs: create from a starting point, rename, duplicate, save a fixed copy, delete
 - the CV editor: choose sections and entries, order them, reword text for one CV
-- live preview, six templates (Ledger, Column, Compact, Margin, Banner, Rail), thumbnails and print to PDF
+- live preview, seven templates (Ledger, Plain, Dense, Sidebar, Banner, Timeline, Editorial), thumbnails and print to PDF
 - public pages: Home, Templates gallery with real examples, a page for each template, About, Privacy
 - Settings: storage status, backup and restore, raw data download, remove unused photos, delete all data
-- the Style tab: accent color, 8 heading and 8 text fonts, size and spacing, photo upload
+- the Style tab: accent color, size and spacing, photo upload. Every template has its own fonts
 - a print test that checks PDF output
 
 More templates and the guides are not built yet.
@@ -144,7 +144,7 @@ Every color is defined once in `app/app.css` and becomes a Tailwind class. The a
 | `text-error`, `bg-note`, `text-note-ink` | errors and notes |
 | `bg-warm-page`, `text-warm-ink`, `text-warm-soft`, `border-warm-hairline` | the warmer set used on public pages |
 
-The interface uses Instrument Sans, and the home page headline uses Newsreader. Fonts are installed from Fontsource and served from your own site, so no request goes to Google.
+The interface uses Instrument Sans, and the home page headline uses Newsreader. CV templates use Gelasio and Ubuntu Sans, see `docs/templates.md`. Fonts are installed from Fontsource and served from your own site, so no request goes to Google.
 
 ## Adding a page
 

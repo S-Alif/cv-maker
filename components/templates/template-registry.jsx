@@ -5,22 +5,24 @@
  * add its facts to the catalog, and add one line to `components` below.
  */
 import LedgerTemplate from "./ledger-template.jsx"
-import MarginTemplate from "./margin-template.jsx"
+import PlainTemplate from "./plain-template.jsx"
+import DenseTemplate from "./dense-template.jsx"
+import SidebarTemplate from "./sidebar-template.jsx"
 import BannerTemplate from "./banner-template.jsx"
-import ColumnTemplate from "./column-template.jsx"
-import CompactTemplate from "./compact-template.jsx"
-import RailTemplate from "./rail-template.jsx"
+import TimelineTemplate from "./timeline-template.jsx"
+import EditorialTemplate from "./editorial-template.jsx"
 import { DEFAULT_TEMPLATE_ID } from "../../lib/constants/CV_DEFAULTS.js"
 import { TEMPLATE_CATALOG } from "../../lib/constants/TEMPLATE_CATALOG.js"
 
 // template component by id
 const components = {
     ledger: LedgerTemplate,
-    margin: MarginTemplate,
-    column: ColumnTemplate,
-    compact: CompactTemplate,
+    plain: PlainTemplate,
+    dense: DenseTemplate,
+    sidebar: SidebarTemplate,
     banner: BannerTemplate,
-    rail: RailTemplate
+    timeline: TimelineTemplate,
+    editorial: EditorialTemplate
 }
 
 /**

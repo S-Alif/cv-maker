@@ -1,14 +1,19 @@
 /**
  * column-template.jsx
- * "Column": one column for application systems, with dates in a left gutter and quiet
- * uppercase headings. no rules, no graphics. the text comes before the dates in the markup.
+ * "Column": a timeline layout. dates sit in a left gutter, a thin vertical line separates them
+ * from the text, and each section opens with a rule and a small capital heading.
+ * still one column in reading order: the text of an entry comes before its dates in the markup.
  */
 import { createTheme } from "../../lib/templates/template-theme.js"
 import { ContactLine, PhotoFrame, SectionBlock } from "./template-parts.jsx"
 
 // colors that do not depend on the accent
-const TEXT_COLOR = "#1A211D"
-const MUTED_COLOR = "#424D47"
+const INK_COLOR = "#17201B"
+const MUTED_COLOR = "#59645D"
+const HAIRLINE_COLOR = "#CED5D0"
+
+// width of the date gutter, also the width of the label column for skills
+const GUTTER_MM = 34
 
 /**
  * @param {{
@@ -20,6 +25,7 @@ const MUTED_COLOR = "#424D47"
 export default function ColumnTemplate({ doc, style, page }) {
     const theme = createTheme(style)
     const { header } = doc
+    const hasHeader = header.name || header.headline || header.contacts.length > 0 || doc.photo
     return (
         <div
             style={{
@@ -30,7 +36,7 @@ export default function ColumnTemplate({ doc, style, page }) {
                 boxDecorationBreak: "clone",
                 WebkitBoxDecorationBreak: "clone",
                 background: "#FFFFFF",
-                color: TEXT_COLOR,
+                color: INK_COLOR,
                 fontFamily: theme.bodyFont,
                 fontSize: theme.fontSize,
                 lineHeight: theme.lineHeight,
@@ -38,17 +44,29 @@ export default function ColumnTemplate({ doc, style, page }) {
                 printColorAdjust: "exact"
             }}
         >
-            {/* header */}
-            {header.name || header.headline || header.contacts.length > 0 || doc.photo ? (
-                <header style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "6mm", marginBottom: "8mm" }}>
-                    <div>
-                        {header.name ? <h1 style={{ margin: 0, fontFamily: theme.headingFont, fontWeight: 500, fontSize: "2.3em", lineHeight: 1.1 }}>{header.name}</h1> : null}
-                        {header.headline ? <div style={{ fontSize: "1.15em", color: theme.accent }}>{header.headline}</div> : null}
-                        <div style={{ marginTop: "2mm", color: MUTED_COLOR }}>
-                            <ContactLine contacts={header.contacts} />
+            {/* header: name and headline on the left, photo on the right, contacts below */}
+            {hasHeader ? (
+                <header style={{ marginBottom: "8mm" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8mm" }}>
+                        <div>
+                            {/* name */}
+                            {header.name ? (
+                                <h1 style={{ margin: 0, fontFamily: theme.headingFont, fontWeight: 600, fontSize: "2.9em", lineHeight: 1.05, letterSpacing: "-0.01em" }}>{header.name}</h1>
+                            ) : null}
+                            {/* headline */}
+                            {header.headline ? <div style={{ marginTop: "1.5mm", fontSize: "1.25em", color: theme.accent, fontWeight: 500 }}>{header.headline}</div> : null}
                         </div>
+                        {doc.photo ? <PhotoFrame photo={doc.photo} /> : null}
                     </div>
-                    {doc.photo ? <PhotoFrame photo={doc.photo} /> : null}
+                    {/* contacts */}
+                    {header.contacts.length > 0 ? (
+                        <div style={{ marginTop: "4mm", paddingTop: "3mm", borderTop: `0.25mm solid ${HAIRLINE_COLOR}`, color: MUTED_COLOR, fontSize: "0.94em" }}>
+                            <ContactLine
+                                contacts={header.contacts}
+                                separator="    ·    "
+                            />
+                        </div>
+                    ) : null}
                 </header>
             ) : null}
             {/* sections */}
@@ -58,16 +76,27 @@ export default function ColumnTemplate({ doc, style, page }) {
                     section={section}
                     mutedColor={MUTED_COLOR}
                     entryLayout="gutter"
-                    datesWidthMm={32}
-                    sectionGapMm={6}
+                    datesWidthMm={GUTTER_MM}
+                    sectionGapMm={4}
+                    entryGapMm={3.6}
                     headingStyle={{
-                        fontFamily: theme.bodyFont,
-                        fontWeight: 600,
-                        fontSize: "0.85em",
-                        letterSpacing: "0.1em",
+                        fontSize: "0.78em",
+                        fontWeight: 700,
+                        letterSpacing: "0.18em",
                         textTransform: "uppercase",
                         color: theme.accent,
-                        marginBottom: "3mm"
+                        borderTop: `0.5mm solid ${INK_COLOR}`,
+                        paddingTop: "1.8mm",
+                        marginBottom: "3.2mm"
+                    }}
+                    entryProps={{
+                        gutterRuleColor: HAIRLINE_COLOR,
+                        subtitleStyle: { color: INK_COLOR }
+                    }}
+                    pairProps={{
+                        isAligned: true,
+                        labelWidthMm: GUTTER_MM,
+                        ruleColor: HAIRLINE_COLOR
                     }}
                 />
             ))}

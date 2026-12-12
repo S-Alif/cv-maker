@@ -32,7 +32,7 @@ The command exits with 0 only when every check that ran passed.
 
 ## Last result
 
-The real Ledger and Margin templates were also printed from Chromium with a long CV: both split across pages with no cut entries, the margin repeated on every page, the Margin side color showed on every page, and the text was selectable. Firefox, Safari and Edge are still unchecked.
+The real templates were also printed from Chromium with a long CV: Sidebar, Banner, Timeline, Editorial, Dense and Ledger split across pages with no cut entries, the margin repeated on every page, the Sidebar column ran the full height of every page, the Dense top bar repeated, and the text was selectable. Firefox, Safari and Edge are still unchecked.
 
 On 2026-12-06 in headless Chromium: A4 passed and Letter passed.
 

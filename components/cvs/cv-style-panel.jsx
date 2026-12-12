@@ -1,6 +1,7 @@
 /**
  * cv-style-panel.jsx
- * the Style tab of the CV editor: accent color, fonts, text size and spacing, and the photo.
+ * the Style tab of the CV editor: accent color, text size and spacing, and the photo.
+ * fonts are not chosen here, every template carries its own.
  * every change goes through the CV's own edit history, so undo and redo cover it.
  * a photo chosen from the device is shrunk, saved in the images store, and used by this CV.
  * for a linked CV the first photo also becomes the master profile default photo.
@@ -10,7 +11,7 @@ import Button from "../ui/button.jsx"
 import RangeField from "../ui/range-field.jsx"
 import { useCv } from "./cv-provider.jsx"
 import { useProfile } from "../profile/profile-provider.jsx"
-import { ACCENT_PRESETS, BODY_FONTS, HEADING_FONTS } from "../../lib/constants/FONT_OPTIONS.js"
+import { ACCENT_PRESETS } from "../../lib/constants/ACCENT_PRESETS.js"
 import { resetStyle, setPhotoField, setStyleField } from "../../lib/cv/cv-edits.js"
 import { getPhotoImageId } from "../../lib/cv/cv-resolve.js"
 import { setDefaultPhoto } from "../../lib/profile/profile-edits.js"
@@ -36,8 +37,6 @@ function Group({ title, children }) {
 export default function CvStylePanel() {
     const { state, edit } = useCv()
     const { state: profileState, edit: editProfile } = useProfile()
-    const headingId = useId()
-    const bodyId = useId()
     const shapeId = useId()
     const fileId = useId()
     const colorId = useId()
@@ -121,41 +120,12 @@ export default function CvStylePanel() {
                 </div>
                 {isHardToRead ? <p className="rounded-lg bg-note p-3 text-note-ink">This color is light, so names and headings may be hard to read on white paper. Choose a darker one.</p> : null}
             </Group>
-            {/* fonts */}
-            <Group title="Fonts">
-                <div className="flex flex-col gap-2">
-                    <label htmlFor={headingId} className="font-medium">Headings</label>
-                    <select
-                        id={headingId}
-                        value={style.headingFont}
-                        onChange={(event) => changeStyle("headingFont")(event.target.value)}
-                        className={selectClass}
-                    >
-                        {HEADING_FONTS.map((font) => (
-                            <option key={font.name} value={font.name}>{font.name}</option>
-                        ))}
-                    </select>
-                </div>
-                <div className="flex flex-col gap-2">
-                    <label htmlFor={bodyId} className="font-medium">Text</label>
-                    <select
-                        id={bodyId}
-                        value={style.bodyFont}
-                        onChange={(event) => changeStyle("bodyFont")(event.target.value)}
-                        className={selectClass}
-                    >
-                        {BODY_FONTS.map((font) => (
-                            <option key={font.name} value={font.name}>{font.name}</option>
-                        ))}
-                    </select>
-                </div>
-            </Group>
             {/* size and spacing */}
             <Group title="Size and spacing">
                 <RangeField label="Text size" value={style.fontSizePt} min={8} max={14} step={0.5} unit=" pt" onChange={changeStyle("fontSizePt")} />
                 <RangeField label="Line spacing" value={style.lineSpacing} min={1} max={2} step={0.05} onChange={changeStyle("lineSpacing")} />
                 <RangeField label="Page margin" value={style.marginMm} min={5} max={40} step={1} unit=" mm" onChange={changeStyle("marginMm")} />
-                <RangeField label="Side column width (Margin template)" value={style.sideColumnPercent} min={25} max={45} step={1} unit="%" onChange={changeStyle("sideColumnPercent")} />
+                <RangeField label="Side column width (Sidebar and Banner)" value={style.sideColumnPercent} min={25} max={45} step={1} unit="%" onChange={changeStyle("sideColumnPercent")} />
             </Group>
             {/* photo */}
             <Group title="Photo">
@@ -211,7 +181,7 @@ export default function CvStylePanel() {
             </Group>
             {/* reset */}
             <div>
-                <Button variant="secondary" onClick={() => edit((current) => resetStyle(current))}>Reset color, fonts and spacing</Button>
+                <Button variant="secondary" onClick={() => edit((current) => resetStyle(current))}>Reset color and spacing</Button>
             </div>
         </div>
     )

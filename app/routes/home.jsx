@@ -60,7 +60,7 @@ export default function Home() {
                 </div>
                 {/* a real template with example details */}
                 <div className="mx-auto w-full max-w-md">
-                    <TemplateExample templateId="margin" />
+                    <TemplateExample templateId="sidebar" />
                 </div>
             </section>
             {/* how it works */}

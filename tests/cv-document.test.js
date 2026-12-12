@@ -2,7 +2,7 @@
 import test from "node:test"
 import assert from "node:assert/strict"
 import { setPageSize, setTemplate } from "../lib/cv/cv-edits.js"
-import { buildCvDocument, formatDates, getContactHref, parseBlocks } from "../lib/cv/cv-document.js"
+import { buildCvDocument, formatDates, getContactHref, parseBlocks, toLevel } from "../lib/cv/cv-document.js"
 import { createCv, createFixedCopy } from "../lib/cv/cv-factory.js"
 import { setOverride, setSectionHidden } from "../lib/cv/cv-edits.js"
 import { createExampleProfile } from "../lib/profile/example-profile.js"
@@ -39,7 +39,7 @@ test("document header comes from labels and the rest become contacts", () => {
     const doc = buildCvDocument(cv, profile)
     assert.equal(doc.header.name, "Nadia Rahman")
     assert.equal(doc.header.headline, "Frontend developer")
-    assert.deepEqual(doc.header.contacts.map((c) => c.value), ["nadia@example.com", "Dhaka"])
+    assert.deepEqual(doc.header.contacts.map((c) => c.value), ["nadia@example.com", "Dhaka", "+880 1700 000000", "nadia.example.com"])
     assert.equal(doc.header.contacts[0].href, "mailto:nadia@example.com")
 })
 
@@ -78,7 +78,7 @@ test("unsafe links never reach a document", () => {
 })
 
 test("template and paper edits change only their field", () => {
-    assert.equal(setTemplate(cv, "margin").templateId, "margin")
+    assert.equal(setTemplate(cv, "sidebar").templateId, "sidebar")
     assert.equal(setPageSize(cv, "Letter").style.pageSize, "Letter")
     assert.equal(setPageSize(cv, "Letter").style.accentColor, cv.style.accentColor)
 })
@@ -93,6 +93,7 @@ import { resetStyle, setPhotoField, setStyleField } from "../lib/cv/cv-edits.js"
 import { getPhotoImageId } from "../lib/cv/cv-resolve.js"
 import { setDefaultPhoto } from "../lib/profile/profile-edits.js"
 import { createTheme } from "../lib/templates/template-theme.js"
+import { FONT_STACKS } from "../lib/constants/TEMPLATE_FONTS.js"
 import { cvSchema } from "../lib/validators/cv-schema.js"
 
 test("style edits change one field, reset keeps the paper size", () => {
@@ -100,7 +101,7 @@ test("style edits change one field, reset keeps the paper size", () => {
     assert.equal(changed.style.accentColor, "#1E3A5F")
     assert.equal(cv.style.accentColor, "#1F5C46")
     const reset = resetStyle(setStyleField(changed, "marginMm", 30))
-    assert.equal(reset.style.marginMm, 18)
+    assert.equal(reset.style.marginMm, 16)
     assert.equal(reset.style.accentColor, "#1F5C46")
     assert.equal(reset.style.pageSize, "Letter")
     assert.ok(cvSchema.safeParse(reset).success)
@@ -110,7 +111,7 @@ test("photo shows in the document only with an address and not when hidden", () 
     assert.equal(buildCvDocument(cv, profile).photo, null)
     const withPhoto = buildCvDocument(cv, profile, "blob:x").photo
     assert.equal(withPhoto.url, "blob:x")
-    assert.equal(withPhoto.shape, "circle")
+    assert.equal(withPhoto.shape, "rounded")
     assert.equal("imageId" in withPhoto, false)
     assert.equal(buildCvDocument(setPhotoField(cv, "isHidden", true), profile, "blob:x").photo, null)
 })
@@ -125,10 +126,24 @@ test("a linked CV falls back to the profile photo, a fixed copy does not", () =>
     assert.equal(getPhotoImageId({ ...fixed, photo: { ...fixed.photo, imageId: null } }, withDefault), null)
 })
 
-test("font stacks quote names and fall back by font type", () => {
-    assert.equal(createTheme({ ...cv.style, headingFont: "Lora" }).headingFont, "\"Lora\", serif")
-    assert.equal(createTheme({ ...cv.style, bodyFont: "Inter" }).bodyFont, "\"Inter\", sans-serif")
-    assert.equal(createTheme({ ...cv.style, bodyFont: "Unknown Font" }).bodyFont, "\"Unknown Font\", sans-serif")
+test("theme carries style values and no fonts", () => {
+    const theme = createTheme(cv.style)
+    assert.equal(theme.accent, cv.style.accentColor)
+    assert.equal(theme.fontSize, "9.5pt")
+    assert.equal("headingFont" in theme, false)
+})
+
+test("every template draws its own font stack, serif or sans", () => {
+    assert.ok(FONT_STACKS.serif.startsWith("'Gelasio'"))
+    assert.ok(FONT_STACKS.sans.startsWith("'Ubuntu Sans Variable'"))
+})
+
+test("a skill level is a whole number from 1 to 4, anything else is 0", () => {
+    assert.deepEqual([toLevel(3), toLevel("2"), toLevel(0), toLevel(5), toLevel(undefined), toLevel("x"), toLevel(2.6)], [3, 2, 0, 0, 0, 0, 3])
+})
+
+test("withAlpha turns a hex color into rgba text", () => {
+    assert.equal(withAlpha("#1F5C46", 0.5), "rgba(31, 92, 70, 0.5)")
 })
 
 // unused photos
@@ -145,12 +160,12 @@ test("unused photos are those not used by the profile, a CV or a fixed copy snap
 })
 
 // templates
-import { mixWithWhite } from "../lib/utils/color.js"
+import { mixWithWhite, withAlpha } from "../lib/utils/color.js"
 import { TEMPLATE_CATALOG } from "../lib/constants/TEMPLATE_CATALOG.js"
 
 test("a new CV can start with any template, and defaults to ledger", () => {
     assert.equal(createCv(profile, { id: "a", name: "A", startingPointId: "blank", now: 1 }).templateId, "ledger")
-    assert.equal(createCv(profile, { id: "b", name: "B", startingPointId: "blank", templateId: "rail", now: 1 }).templateId, "rail")
+    assert.equal(createCv(profile, { id: "b", name: "B", startingPointId: "blank", templateId: "timeline", now: 1 }).templateId, "timeline")
 })
 
 test("mixWithWhite lightens toward white", () => {
@@ -159,7 +174,7 @@ test("mixWithWhite lightens toward white", () => {
     assert.equal(mixWithWhite("#000000", 0.5), "#808080")
 })
 
-test("catalog has six templates with a valid type each", () => {
-    assert.equal(TEMPLATE_CATALOG.length, 6)
+test("catalog has seven templates with a valid type each", () => {
+    assert.equal(TEMPLATE_CATALOG.length, 7)
     assert.ok(TEMPLATE_CATALOG.every((template) => ["ats", "designed"].includes(template.type) && template.details.length > 0))
 })

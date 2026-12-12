@@ -15,26 +15,11 @@
 @import "@fontsource/source-sans-3/400.css";
 @import "@fontsource/source-sans-3/600.css";
 
-/* fonts offered in the CV style panel, the browser downloads a font only when a CV uses it */
-@import "@fontsource/newsreader/500.css";
-@import "@fontsource/playfair-display/500.css";
-@import "@fontsource/lora/500.css";
-@import "@fontsource/merriweather/400.css";
-@import "@fontsource/merriweather/700.css";
-@import "@fontsource/poppins/500.css";
-@import "@fontsource/space-grotesk/500.css";
-@import "@fontsource/inter/400.css";
-@import "@fontsource/inter/600.css";
-@import "@fontsource/lato/400.css";
-@import "@fontsource/lato/700.css";
-@import "@fontsource/open-sans/400.css";
-@import "@fontsource/open-sans/600.css";
-@import "@fontsource/roboto/400.css";
-@import "@fontsource/roboto/700.css";
-@import "@fontsource/ibm-plex-sans/400.css";
-@import "@fontsource/ibm-plex-sans/600.css";
-@import "@fontsource/work-sans/400.css";
-@import "@fontsource/work-sans/600.css";
+/* CV template fonts (see lib/constants/TEMPLATE_FONTS.js), the browser downloads a file only when a CV uses it */
+@import "@fontsource/gelasio/400.css";
+@import "@fontsource/gelasio/400-italic.css";
+@import "@fontsource/gelasio/700.css";
+@import "@fontsource-variable/ubuntu-sans/index.css";
 
 @theme {
     /* app ramp, light theme only */

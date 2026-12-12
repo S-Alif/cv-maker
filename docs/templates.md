@@ -18,7 +18,7 @@ Templates only read the document. They never read the profile or the CV.
 | `header.headline` | the personal field labelled "Headline" |
 | `header.contacts` | every other personal field with a value. `href` is a `mailto:` link for emails, the value for safe links, or empty |
 | `section` | `{ id, title, kind, items }`, `kind` is `text`, `dated` or `pair` |
-| `item` | `title`, `subtitle`, `location`, `dates`, `link` (already checked), `blocks`, `label`, `value` |
+| `item` | `title`, `subtitle`, `location`, `dates`, `link` (already checked), `blocks`, `label`, `value`, `level` (a skill level from 1 to 4, or 0 for none) |
 | `block` | a paragraph, or a bullets list. A line starting with `- ` in a description is a bullet |
 
 The summary section hides its version name. Dates follow the section's `dateMode`.
@@ -29,15 +29,19 @@ The summary section hides its version name. Dates follow the section's `dateMode
 |---|---|
 | `lib/constants/TEMPLATE_CATALOG.js` | the facts and wording of every template |
 | `components/templates/template-registry.jsx` | the catalog plus components, and `getTemplate` |
-| `components/templates/ledger-template.jsx` | Ledger: one column, for application systems |
-| `components/templates/column-template.jsx` | Column: one column, dates in a left gutter, for application systems |
-| `components/templates/compact-template.jsx` | Compact: tight one column, skills on one line, for application systems |
-| `components/templates/margin-template.jsx` | Margin: colored side column |
-| `components/templates/banner-template.jsx` | Banner: colored band on top, two columns |
-| `components/templates/rail-template.jsx` | Rail: colored strip on the edge, headings in a label column |
-| `components/templates/template-parts.jsx` | shared pieces: entry, section, contact line, text blocks. A section can place its heading on top or in a left label column, and an entry can put its dates inline or in a left gutter |
-| `lib/templates/template-theme.js` | turns the CV style into values for inline styles |
-| `lib/utils/color.js` | picks white or dark text for a colored background |
+| `components/templates/ledger-template.jsx` | Ledger: serif, centered header, double rule. For application systems |
+| `components/templates/plain-template.jsx` | Plain: sans, headline and headings in the accent color. For application systems |
+| `components/templates/dense-template.jsx` | Dense: smaller type, accent bar on every page, title and company on one line. For application systems |
+| `components/templates/sidebar-template.jsx` | Sidebar: full height colored column with photo, contacts and skill meters |
+| `components/templates/banner-template.jsx` | Banner: colored header card with contact chips, tinted card for skills |
+| `components/templates/timeline-template.jsx` | Timeline: work and education on a vertical line, skills as chips |
+| `components/templates/editorial-template.jsx` | Editorial: large serif name, offset photo, italic section labels |
+| `components/templates/template-parts.jsx` | shared pieces: sheet style, entry, section, contact line, text blocks, photo frame |
+| `components/templates/contact-parts.jsx` | a contact with an icon (mail, phone, pin or globe) chosen from its label and value |
+| `components/templates/skill-parts.jsx` | the level meter, skill rows and skill chips |
+| `lib/constants/TEMPLATE_FONTS.js` | the two font stacks templates use, serif and sans |
+| `lib/templates/template-theme.js` | turns the CV style into values for inline styles (no fonts) |
+| `lib/utils/color.js` | picks white or dark text for a colored background, mixes with white, makes rgba text |
 | `lib/constants/PAGE_SIZES.js` | A4 and Letter in millimetres |
 | `components/cvs/cv-sheet.jsx` | builds the document and draws the chosen template |
 | `components/cvs/scaled-sheet.jsx` | shows a real size sheet smaller, with optional page end guides |
@@ -48,9 +52,25 @@ The summary section hides its version name. Dates follow the section's `dateMode
 
 ## Adding a template
 
-1. Create `components/templates/your-name-template.jsx`. Props: `doc`, `style`, `page`. Use `createTheme(style)` for colors, fonts and sizes, and the parts from `template-parts.jsx`.
+1. Create `components/templates/your-name-template.jsx`. Props: `doc`, `style`, `page`. Use `createTheme(style)` for color and sizes, `createSheetStyle` from `template-parts.jsx` for the outer box, a stack from `FONT_STACKS` for the fonts, and the other parts from `template-parts.jsx`.
 2. Add its facts (permanent `id`, name, type, wording) to `lib/constants/TEMPLATE_CATALOG.js` and its component to `components` in `template-registry.jsx`. The id is saved inside CVs and used in the page address, so never rename it. The public page `/templates/<id>` appears on its own.
 3. Print it and check the rules below.
+
+## Styling hooks in the shared parts
+
+`SectionBlock` passes `entryProps` to every `EntryItem` and `pairProps` to every `PairList`, so a template can style them without its own copy.
+
+| Prop | Where | Effect |
+|---|---|---|
+| `layout="stacked"` | `entryLayout` or `EntryItem` | title, subtitle, then location and dates on their own lines |
+| `isDatesPill` | `entryProps` | in the stacked layout, dates become a small pill |
+| `isJoined` | `entryProps` | title and company share one line, dates at the right |
+| `gutterRuleColor` | `entryProps` | thin vertical line between the date gutter and the text |
+| `titleStyle`, `subtitleStyle`, `datesStyle` | `entryProps` | extra inline styles for those parts |
+| `isAligned`, `labelWidthMm`, `ruleColor` | `pairProps` | labels in their own column with values lined up beside them |
+| `isInline` | `pairProps` | all pairs on one wrapped line |
+
+`ContactLine` writes contacts on one line, `ContactStack` writes one per line, `ContactItem` writes one with its icon. A skills section where no entry has a value is drawn as one comma separated line by `PairList`.
 
 ## Rules every template keeps
 
@@ -69,15 +89,24 @@ The summary section hides its version name. Dates follow the section's `dateMode
 
 ## Style and photo
 
-The Style tab of the editor (`components/cvs/cv-style-panel.jsx`) changes `cv.style` (accent color, heading and text fonts, text size, line spacing, margin, side column width) and `cv.photo` (shape, size, crop, hidden). Every change goes through the CV's undo history.
+The Style tab of the editor (`components/cvs/cv-style-panel.jsx`) changes `cv.style` (accent color, text size, line spacing, margin, side column width) and `cv.photo` (shape, size, crop, hidden). Every change goes through the CV's undo history.
 
-- `createTheme(style)` turns the style into the values templates use. Fonts come from `lib/constants/FONT_OPTIONS.js`.
-- The document has `photo`, which is null when there is no photo or it is hidden. Templates draw it with `PhotoFrame` from `template-parts.jsx`. Ledger puts it at the top right of the header, Margin at the top of the side column.
+- `createTheme(style)` turns the style into the values templates use. Fonts are not part of it.
+- The document has `photo`, which is null when there is no photo or it is hidden. Templates draw it with `PhotoFrame` from `template-parts.jsx`, which can add a border inside the photo size. The photo defaults to a rounded square.
 - `usePhotoUrl(imageId)` turns a saved photo into an address the browser can draw. Pass the result to `CvSheet` as `photoUrl`.
+- The side column width setting applies to Sidebar and Banner.
 
 ### Fonts
 
-Every font is self hosted with `@fontsource`. To add one: `npm install @fontsource/<name>`, add its `@import` lines in `app/app.css`, and add a line in `FONT_OPTIONS.js`. The browser downloads a font file only when a CV uses it.
+Each template carries its own fonts, so every design keeps the pairing it was drawn with. `lib/constants/TEMPLATE_FONTS.js` holds two stacks: serif (Gelasio, a metric match for Georgia) and sans (Ubuntu Sans). Ledger is all serif, Plain, Dense, Sidebar, Banner and Timeline are all sans, and Editorial uses serif for the name, headings and titles with sans text.
+
+Both are self hosted with Fontsource and imported in `app/app.css`: `@fontsource/gelasio` (400, 400 italic, 700) and `@fontsource-variable/ubuntu-sans`. The browser downloads a font file only when a CV uses it. To change a font, change the stack in `TEMPLATE_FONTS.js` and the `@import` lines.
+
+The saved style still has `headingFont` and `bodyFont` fields, kept so older CVs and backups load. Templates ignore them.
+
+### Skill levels
+
+A skill entry can have a `level` from 1 to 4. Sidebar and Banner draw skills as rows with a four step meter, and Timeline draws chips with a small meter inside. A skill with no level shows as plain text, and the plain templates never show a level.
 
 ## Photos
 

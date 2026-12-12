@@ -39,7 +39,7 @@ test("every template in the catalog has its own prerendered page", async () => {
 test("example CV uses the template and the example profile", async () => {
     const { createExampleCv } = await import("../lib/templates/example-cv.js")
     const { buildCvDocument } = await import("../lib/cv/cv-document.js")
-    const { cv, profile } = createExampleCv("margin")
-    assert.equal(cv.templateId, "margin")
+    const { cv, profile } = createExampleCv("sidebar")
+    assert.equal(cv.templateId, "sidebar")
     assert.equal(buildCvDocument(cv, profile).header.name, "Nadia Rahman")
 })

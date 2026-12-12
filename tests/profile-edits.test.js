@@ -53,8 +53,8 @@ test("custom sections can be added, filled, renamed and removed", () => {
 test("the example profile is valid and fills several sections", () => {
     const profile = createExampleProfile()
     assert.equal(profileSchema.safeParse(profile).success, true)
-    assert.equal(profile.personal.length, 4)
-    assert.equal(profile.experience.length, 1)
+    assert.equal(profile.personal.length, 6)
+    assert.equal(profile.experience.length, 3)
 })
 
 test("blank entries, section summaries and entry names", () => {

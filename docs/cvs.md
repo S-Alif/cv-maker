@@ -15,7 +15,7 @@ A CV does not hold its own copy of your details. It holds choices that point int
 | `components/cvs/cv-editor-screen.jsx` | loading and error states, header, content (about 40%) and preview (about 60%) side by side, a switch on phones, profile dialog |
 | `components/cvs/cv-header.jsx` | name, save status, undo, redo, "Edit master profile" |
 | `components/cvs/cv-preview-panel.jsx` | the preview half of the editor, see `docs/templates.md` |
-| `components/cvs/cv-style-panel.jsx` | the Style tab: color, fonts, spacing, photo, see `docs/templates.md` |
+| `components/cvs/cv-style-panel.jsx` | the Style tab: color, spacing, photo, see `docs/templates.md` |
 | `components/cvs/cv-content-panel.jsx` | the placed sections and "Add a section" |
 | `components/cvs/cv-section-card.jsx` | one section: title, column, hide, move, remove |
 | `components/cvs/cv-entry-chooser.jsx` | tick the entries a CV shows (radio for summary) |
@@ -48,7 +48,7 @@ Reworded fields are listed under the entry with a Reset button.
 
 ## Starting points
 
-Beginner, Experienced and Blank are defined in `CV_DEFAULTS.js`. A section with no filled entry is left out, your own sections are added at the end, and a summary picks one entry. Skills, languages and interests start in the side column.
+Beginner, Experienced and Blank are defined in `CV_DEFAULTS.js`. A section with no filled entry is left out, your own sections are added at the end, and a summary picks one entry. Skills, languages, interests and certificates start in the side column.
 
 ## Undo
 

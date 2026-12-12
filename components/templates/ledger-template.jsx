@@ -1,14 +1,17 @@
 /**
  * ledger-template.jsx
- * "Ledger": one column, plain structure, no graphics. built for applicant tracking systems.
- * the main column sections come first, then the side column sections.
+ * "Ledger": the classic serif CV. centered name, headline and contacts, a double rule,
+ * small spaced capital headings with a rule under each. one column in reading order,
+ * no icons, tables or text boxes, so application systems read it cleanly.
+ * main sections come first, then the side sections. font: Gelasio for everything.
  */
+import { FONT_STACKS } from "../../lib/constants/TEMPLATE_FONTS.js"
 import { createTheme } from "../../lib/templates/template-theme.js"
-import { ContactLine, PhotoFrame, SectionBlock } from "./template-parts.jsx"
+import { ContactLine, PhotoFrame, SectionBlock, createSheetStyle } from "./template-parts.jsx"
 
 // colors that do not depend on the accent
-const TEXT_COLOR = "#1A211D"
-const MUTED_COLOR = "#424D47"
+const INK_COLOR = "#18201B"
+const MUTED_COLOR = "#55605A"
 
 /**
  * @param {{
@@ -20,37 +23,38 @@ const MUTED_COLOR = "#424D47"
 export default function LedgerTemplate({ doc, style, page }) {
     const theme = createTheme(style)
     const { header } = doc
+    const hasHeader = header.name || header.headline || header.contacts.length > 0 || doc.photo
     return (
         <div
             style={{
-                width: `${page.widthMm}mm`,
-                minHeight: `${page.heightMm}mm`,
-                boxSizing: "border-box",
-                padding: `${theme.marginMm}mm`,
-                boxDecorationBreak: "clone",
-                WebkitBoxDecorationBreak: "clone",
-                background: "#FFFFFF",
-                color: TEXT_COLOR,
-                fontFamily: theme.bodyFont,
-                fontSize: theme.fontSize,
-                lineHeight: theme.lineHeight,
-                WebkitPrintColorAdjust: "exact",
-                printColorAdjust: "exact"
+                ...createSheetStyle({ page, theme, fontFamily: FONT_STACKS.serif, color: INK_COLOR }),
+                padding: `${theme.marginMm}mm`
             }}
         >
-            {/* header */}
-            {header.name || header.headline || header.contacts.length > 0 || doc.photo ? (
-                <header style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "6mm", marginBottom: "6mm", borderBottom: `0.4mm solid ${theme.accent}`, paddingBottom: "3mm" }}>
-                    <div>
-                        {header.name ? (
-                            <h1 style={{ margin: 0, fontFamily: theme.headingFont, fontWeight: 500, fontSize: "2.1em", lineHeight: 1.15, color: theme.accent }}>{header.name}</h1>
-                        ) : null}
-                        {header.headline ? <div style={{ fontSize: "1.15em" }}>{header.headline}</div> : null}
-                        <div style={{ color: MUTED_COLOR }}>
-                            <ContactLine contacts={header.contacts} />
+            {/* header: photo, name, headline, contacts, all centered */}
+            {hasHeader ? (
+                <header style={{ textAlign: "center", marginBottom: "5mm" }}>
+                    {/* photo */}
+                    {doc.photo ? (
+                        <div style={{ display: "flex", justifyContent: "center", marginBottom: "3mm" }}>
+                            <PhotoFrame photo={doc.photo} />
                         </div>
-                    </div>
-                    {doc.photo ? <PhotoFrame photo={doc.photo} /> : null}
+                    ) : null}
+                    {/* name */}
+                    {header.name ? <h1 style={{ margin: 0, fontWeight: 700, fontSize: "2.6em", lineHeight: 1.15 }}>{header.name}</h1> : null}
+                    {/* headline */}
+                    {header.headline ? <div style={{ marginTop: "1mm", fontSize: "1.1em" }}>{header.headline}</div> : null}
+                    {/* contacts */}
+                    {header.contacts.length > 0 ? (
+                        <div style={{ marginTop: "2mm", color: MUTED_COLOR, fontSize: "0.85em", lineHeight: 1.5 }}>
+                            <ContactLine
+                                contacts={header.contacts}
+                                separator=" | "
+                            />
+                        </div>
+                    ) : null}
+                    {/* double rule: a heavy line over a hairline */}
+                    <div style={{ marginTop: "4mm", borderTop: `0.7mm solid ${theme.accent}`, borderBottom: `0.2mm solid ${theme.accent}`, height: "1.4mm" }} />
                 </header>
             ) : null}
             {/* sections */}
@@ -59,13 +63,22 @@ export default function LedgerTemplate({ doc, style, page }) {
                     key={section.id}
                     section={section}
                     mutedColor={MUTED_COLOR}
+                    sectionGapMm={5}
+                    entryGapMm={3}
                     headingStyle={{
-                        fontFamily: theme.headingFont,
-                        fontSize: "1.2em",
-                        color: theme.accent,
-                        borderBottom: "0.2mm solid #DCE2DC",
-                        paddingBottom: "0.6mm"
+                        fontSize: "0.92em",
+                        fontWeight: 700,
+                        letterSpacing: "0.17em",
+                        textTransform: "uppercase",
+                        borderBottom: `0.3mm solid ${INK_COLOR}`,
+                        paddingBottom: "1.2mm",
+                        marginBottom: "3mm"
                     }}
+                    entryProps={{
+                        titleStyle: { fontWeight: 700 },
+                        subtitleStyle: { fontStyle: "italic" }
+                    }}
+                    pairProps={{ labelStyle: { fontWeight: 700 } }}
                 />
             ))}
         </div>
