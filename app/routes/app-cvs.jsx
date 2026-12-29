@@ -2,6 +2,7 @@
  * app-cvs.jsx
  * app page "My CVs": every saved CV with create, rename, duplicate, fixed copy and delete.
  */
+import AppPage from "../../components/layout/app-page.jsx"
 import CvList from "../../components/cvs/cv-list.jsx"
 
 /**
@@ -19,9 +20,9 @@ export function meta() {
  */
 export default function AppCvs() {
     return (
-        <div className="mx-auto max-w-[1760px] px-6 py-8 lg:px-10 lg:py-10">
+        <AppPage>
             {/* CV list */}
             <CvList />
-        </div>
+        </AppPage>
     )
 }

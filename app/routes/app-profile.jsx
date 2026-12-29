@@ -3,6 +3,7 @@
  * app page "Master profile": the one place to enter every detail a CV can use.
  * the editor itself is the shared ProfileForm component.
  */
+import AppPage from "../../components/layout/app-page.jsx"
 import ProfileForm from "../../components/profile/profile-form.jsx"
 
 /**
@@ -20,9 +21,9 @@ export function meta() {
  */
 export default function AppProfile() {
     return (
-        <div className="mx-auto max-w-[1360px] px-6 py-8 lg:px-10 lg:py-10">
+        <AppPage>
             {/* profile editor */}
             <ProfileForm />
-        </div>
+        </AppPage>
     )
 }

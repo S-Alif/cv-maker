@@ -14,14 +14,15 @@ const variantClasses = {
  * @param {{
  *   to: string,
  *   variant?: "primary" | "secondary",
+ *   className?: string,
  *   children: import("react").ReactNode
  * }} props
  */
-export default function LinkButton({ to, variant = "primary", children }) {
+export default function LinkButton({ to, variant = "primary", className = "", children }) {
     return (
         <Link
             to={to}
-            className={`inline-flex min-h-11 items-center rounded-lg px-5 ${variantClasses[variant]}`}
+            className={`inline-flex min-h-11 items-center rounded-lg px-5 ${variantClasses[variant]} ${className}`}
         >
             {children}
         </Link>

@@ -59,11 +59,28 @@ body {
     background: var(--color-page);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 14px;
+    font-size: 1rem;
+    line-height: 1.5;
 }
 
 /* visible focus ring on everything that can take focus */
 :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
+}
+
+/* leave room above the target when a skip link or a section menu scrolls to it */
+html {
+    scroll-padding-top: 1rem;
+}
+
+/* people who ask their system for less motion get none */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

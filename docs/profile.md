@@ -13,6 +13,7 @@ The master profile is where a person enters every detail once. CVs pick from it.
 | `components/profile/profile-section.jsx` | one collapsible section |
 | `components/profile/section-entries.jsx` | the entries of a section: add, move, delete |
 | `components/profile/entry-fields.jsx` | the input fields of one entry |
+| `components/profile/level-picker.jsx` | the four dot skill level picker |
 | `components/profile/entry-card.jsx` | frame around one entry with move and delete buttons |
 | `components/profile/custom-section-controls.jsx` | rename and delete for custom sections |
 | `components/profile/add-custom-section.jsx` | the form for adding a custom section |
@@ -47,6 +48,7 @@ Deleting an entry or a custom section first looks up the linked CVs that use it 
 ## Change the form
 
 - **Rename a label or hide a field** for a built in section: edit `lib/constants/SECTION_FIELDS.js`. Dated sections can show a Start and End range, a single Date, or no date, and can hide Place and Link.
+- **Skill levels**: every skill is its own entry with a name, an optional detail and an optional level from 1 to 4 (`level` on the entry, 0 means none). The picker shows for sections whose settings have `hasLevel: true`, which is only Skills. Old skill groups, such as a Tools entry with a comma list, keep working and just have no level. In a CV, a level changed with "Only this CV" is saved as text in the overrides and read back as a number.
 - **Add a quick add button** in Personal information: add the label to `PERSONAL_SUGGESTIONS` in the same file.
 - **Add a new built in section type**: add it to `SECTION_TYPES.js`, add its settings to `SECTION_FIELDS.js`, and it appears in the profile, the menu and the schema. Saved profiles gain the new empty section automatically.
 - **Use the dialog** on another screen:

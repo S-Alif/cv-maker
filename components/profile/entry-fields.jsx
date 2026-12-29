@@ -8,6 +8,7 @@
 import { useEffect, useState } from "react"
 import TextAreaField from "../ui/text-area-field.jsx"
 import TextField from "../ui/text-field.jsx"
+import LevelPicker from "./level-picker.jsx"
 import { TEXT_FORMAT_HINT } from "../../lib/constants/SECTION_FIELDS.js"
 import { isSafeUrl } from "../../lib/utils/safe-url.js"
 
@@ -46,7 +47,7 @@ function LinkField({ label, value, onChange }) {
  *   kind: "text" | "dated" | "pair",
  *   config: object,
  *   entry: object,
- *   onChange: (field: string, value: string) => void
+ *   onChange: (field: string, value: string | number) => void
  * }} props
  */
 export default function EntryFields({ kind, config, entry, onChange }) {
@@ -64,6 +65,15 @@ export default function EntryFields({ kind, config, entry, onChange }) {
                     value={entry.value}
                     onChange={(value) => onChange("value", value)}
                 />
+                {/* skill level */}
+                {config.hasLevel ? (
+                    <div className="sm:col-span-2">
+                        <LevelPicker
+                            level={Number(entry.level) || 0}
+                            onChange={(level) => onChange("level", level)}
+                        />
+                    </div>
+                ) : null}
             </div>
         )
     }
@@ -89,7 +99,7 @@ export default function EntryFields({ kind, config, entry, onChange }) {
 
     // dated entry: title, subtitle, place, dates, description, link
     return (
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             <TextField
                 label={config.title}
                 value={entry.title}
@@ -130,7 +140,7 @@ export default function EntryFields({ kind, config, entry, onChange }) {
                     onChange={(value) => onChange("startDate", value)}
                 />
             ) : null}
-            <div className="sm:col-span-2">
+            <div className="col-span-full">
                 <TextAreaField
                     label={config.description}
                     value={entry.description}

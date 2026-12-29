@@ -9,12 +9,13 @@ A CV does not hold its own copy of your details. It holds choices that point int
 | `app/routes/app-cvs.jsx` | the My CVs page |
 | `app/routes/app-cv-editor.jsx` | the editor page. `CvProvider` is keyed by id so each CV starts clean |
 | `components/cvs/cv-list.jsx` | loads all CVs, create, rename, duplicate, fixed copy, delete, notices |
-| `components/cvs/cv-card.jsx` | one card of the grid, with a large thumbnail |
-| `components/cvs/new-cv-dialog.jsx` | name, starting point and template. `/app/cvs?template=<id>` opens it with a template chosen |
+| `components/cvs/cv-card.jsx` | one card of the grid: large thumbnail, name, kind, then Open on its own row and Rename, Duplicate, Fixed copy and Delete as labeled buttons below |
+| `components/cvs/new-cv-dialog.jsx` | name, starting point and a template choice with real previews. Full screen on phones, a wide window on desktop. `/app/cvs?template=<id>` opens it with a template chosen |
 | `components/cvs/cv-provider.jsx` | loads one CV, autosaves, `useCv()` gives access |
-| `components/cvs/cv-editor-screen.jsx` | loading and error states, header, content (about 40%) and preview (about 60%) side by side, a switch on phones, profile dialog |
-| `components/cvs/cv-header.jsx` | name, save status, undo, redo, "Edit master profile" |
-| `components/cvs/cv-preview-panel.jsx` | the preview half of the editor, see `docs/templates.md` |
+| `components/cvs/cv-editor-screen.jsx` | loading and error states, the top bar, the tabs (Content, Style, Template, Preview), the panels, the preview and the profile dialog. On `xl` screens it fills the window with a 32rem left column and the preview on the right, each scrolling on its own. Below `xl` the page scrolls and the tab bar sticks to the top |
+| `components/cvs/cv-header.jsx` | the compact top bar: back, name (edited in place), linked or fixed badge, save status, undo, redo, "Edit master profile" |
+| `components/cvs/cv-template-panel.jsx` | the Template tab: every template as a card with a thumbnail of this CV |
+| `components/cvs/cv-preview-panel.jsx` | the preview side: paper size, print button and the live preview (never wider than 52rem), see `docs/templates.md` |
 | `components/cvs/cv-style-panel.jsx` | the Style tab: color, spacing, photo, see `docs/templates.md` |
 | `components/cvs/cv-content-panel.jsx` | the placed sections and "Add a section" |
 | `components/cvs/cv-section-card.jsx` | one section: title, column, hide, move, remove |
@@ -66,4 +67,4 @@ Autosave runs 800 ms after the last change and at once when the tab is hidden. I
 
 ## Page widths
 
-The app bar, footer, My CVs and the CV editor share one wide container (`max-w-[1760px]`, set in `app-layout.jsx` and the route files). The master profile page is narrower (`max-w-[1360px]`) because long form lines are hard to read. To change a width, edit the `max-w` class in the route file.
+The signed in screens sit in `components/layout/app-layout.jsx`: a left sidebar on desktop (`lg` and up, 16rem wide, with the three main pages, the save status and the free notice), and on phones a slim top bar plus a tab bar fixed at the bottom. The layout sets no content width. `components/layout/app-page.jsx` is the one container for My CVs, the master profile and Settings: full width next to the sidebar with the same side space, so the pages line up. The CV editor has no container and fills the whole window. To change the side space of every page, edit `app-page.jsx`. The base text size is 16px (`app/app.css`), and motion is turned off for people who ask their system for less motion.

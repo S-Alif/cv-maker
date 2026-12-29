@@ -116,7 +116,7 @@ export default function ProfileForm({ showTitle = true }) {
             <div className="flex min-w-0 flex-1 flex-col gap-4">
                 {showTitle ? (
                     <div>
-                        <h1 className="text-2xl font-medium">Master profile</h1>
+                        <h1 className="m-0 font-display text-4xl font-medium">Master profile</h1>
                         <p className="mt-1 text-ink-2">Fill this in once. Your CVs pick from it, and changes here update every linked CV.</p>
                     </div>
                 ) : null}

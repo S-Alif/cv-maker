@@ -106,7 +106,7 @@ The saved style still has `headingFont` and `bodyFont` fields, kept so older CVs
 
 ### Skill levels
 
-A skill entry can have a `level` from 1 to 4. Sidebar and Banner draw skills as rows with a four step meter, and Timeline draws chips with a small meter inside. A skill with no level shows as plain text, and the plain templates never show a level.
+A skill entry can have a `level` from 1 to 4, set with the four dot picker in the Skills section of the profile. Sidebar and Banner draw skills as rows with a four step meter, and Timeline draws chips with a small meter inside. A skill with no level shows as plain text, and the plain templates never show a level.
 
 ## Photos
 

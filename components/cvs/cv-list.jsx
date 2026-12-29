@@ -5,6 +5,7 @@
  * shows notices for CVs that cannot be read, an empty master profile and the last backup time.
  */
 import { useCallback, useEffect, useState } from "react"
+import { FilePlus2, Plus } from "lucide-react"
 import { useSearchParams } from "react-router"
 import Button from "../ui/button.jsx"
 import ConfirmDialog from "../ui/confirm-dialog.jsx"
@@ -80,18 +81,24 @@ export default function CvList() {
     const isProfileEmpty =
         profile !== null && SECTION_TYPES.every((type) => !summarizeSection(profile[type.id]).isFilled) && profile.customSections.length === 0
 
-    if (status === "loading" || profileState.status === "loading") return <p role="status" className="text-ink-3">Loading your CVs</p>
+    if (status === "loading" || profileState.status === "loading") return <p role="status" className="py-10 text-ink-3">Loading your CVs</p>
     if (status === "error") return <p role="alert" className="rounded-xl bg-note p-5 text-note-ink">{errorMessage}</p>
 
     return (
         <div className="flex flex-col gap-8">
             {/* heading and new CV button */}
-            <div className="flex flex-wrap items-center gap-3">
-                <div className="flex-1">
-                    <h1 className="text-3xl font-medium">My CVs</h1>
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                    <h1 className="m-0 font-display text-4xl font-medium">My CVs</h1>
                     <p className="mt-1 text-ink-2">{cvs.length === 1 ? "1 CV" : `${cvs.length} CVs`}, saved only in this browser.</p>
                 </div>
-                <Button onClick={() => setIsNewOpen(true)}>New CV</Button>
+                <Button
+                    className="inline-flex items-center justify-center gap-2"
+                    onClick={() => setIsNewOpen(true)}
+                >
+                    <Plus aria-hidden="true" size={18} />
+                    New CV
+                </Button>
             </div>
             {/* notices */}
             {errorMessage ? <p role="alert" className="rounded-xl bg-note p-5 text-note-ink">{errorMessage}</p> : null}
@@ -101,16 +108,22 @@ export default function CvList() {
                 </p>
             ) : null}
             {isProfileEmpty ? (
-                <div className="flex flex-wrap items-center gap-3 rounded-xl bg-soft p-5">
+                <div role="status" className="flex flex-wrap items-center gap-3 rounded-xl bg-soft p-5">
                     <p className="flex-1">Your master profile is empty, so new CVs will have no content. Fill it in first.</p>
                     <LinkButton to={ROUTES.appProfile} variant="secondary">Open master profile</LinkButton>
                 </div>
             ) : null}
-            {/* list */}
+            {/* empty state */}
             {cvs.length === 0 ? (
-                <p className="text-ink-2">You have no CVs yet. Choose New CV to make your first one.</p>
+                <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-edge bg-panel px-6 py-16 text-center">
+                    <FilePlus2 aria-hidden="true" size={40} strokeWidth={1.5} className="text-accent" />
+                    <h2 className="m-0 font-display text-2xl font-medium">Make your first CV</h2>
+                    <p className="m-0 max-w-md text-ink-2">Pick a template and a starting point. Everything comes from your master profile, so you only type your details once.</p>
+                    <Button onClick={() => setIsNewOpen(true)}>New CV</Button>
+                </div>
             ) : (
-                <ul className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+                /* list, as many columns as fit, never narrower than 17rem */
+                <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] gap-5 p-0 lg:gap-6">
                     {cvs.map((cv) => (
                         <CvCard
                             key={cv.id}
@@ -131,7 +144,7 @@ export default function CvList() {
                 </ul>
             )}
             {/* last backup */}
-            <p className="text-ink-3">
+            <p className="m-0 text-ink-3">
                 {lastBackupAt ? `Last backup: ${new Date(lastBackupAt).toLocaleString()}` : "You have not made a backup yet. Your CVs live only in this browser."}
             </p>
             {/* dialogs */}

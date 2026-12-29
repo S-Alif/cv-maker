@@ -198,7 +198,7 @@ test("section info and field labels follow the form settings", () => {
     const experience = getSectionInfo(profile, "experience")
     assert.equal(getFieldLabel("dated", experience.config, "title"), "Job title")
     assert.equal(getFieldLabel("dated", getSectionInfo(profile, "awards").config, "startDate"), "Date")
-    assert.equal(getFieldLabel("pair", getSectionInfo(profile, "skills").config, "value"), "Skills")
+    assert.equal(getFieldLabel("pair", getSectionInfo(profile, "skills").config, "value"), "Detail (optional)")
 })
 
 test("cv state: edits stamp the time, undo steps back, renaming is one edit", () => {

@@ -6,6 +6,7 @@ import { StorageError, withStorage } from "../lib/storage/with-storage.js"
 import { cvSchema, defaultStyle } from "../lib/validators/cv-schema.js"
 import { storedImageSchema } from "../lib/validators/image-schema.js"
 import { createEmptyProfile, profileSchema } from "../lib/validators/profile-schema.js"
+import { createExampleProfile } from "../lib/profile/example-profile.js"
 import { templateSchema } from "../lib/validators/template-schema.js"
 import { createSampleCv, createSampleImage, createSampleProfile } from "./helpers/sample-data.js"
 
@@ -99,4 +100,17 @@ test("a photo needs data or a link and links must be https", () => {
     assert.equal(storedImageSchema.safeParse({ ...image, blob: null }).success, false)
     assert.equal(storedImageSchema.safeParse({ ...image, blob: null, source: "link", sourceUrl: "https://a.com/p.png" }).success, true)
     assert.equal(storedImageSchema.safeParse({ ...image, blob: null, source: "link", sourceUrl: "http://a.com/p.png" }).success, false)
+})
+
+test("a skill level defaults to 0, loads 1 to 4 and rejects anything else", () => {
+    const withLevel = (level) => ({ ...createEmptyProfile(), skills: [{ id: "s1", label: "React", level }] })
+    assert.equal(profileSchema.parse(withLevel(undefined)).skills[0].level, 0)
+    assert.equal(profileSchema.parse(withLevel(3)).skills[0].level, 3)
+    for (const bad of [5, -1, 2.5, "3"]) assert.equal(profileSchema.safeParse(withLevel(bad)).success, false, String(bad))
+})
+
+test("the example profile gives its skills levels and the schema keeps them", () => {
+    const skills = profileSchema.parse(createExampleProfile()).skills
+    assert.ok(skills.length >= 5)
+    assert.ok(skills.every((skill) => skill.level >= 1 && skill.level <= 4))
 })

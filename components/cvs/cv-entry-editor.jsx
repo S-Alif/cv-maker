@@ -36,13 +36,13 @@ export default function CvEntryEditor({ sectionId, kind, config, entry }) {
     /**
      * sends a text change to the right place
      * @param {string} field
-     * @param {string} value
+     * @param {string | number} value - a level is a number, overrides keep text so it is converted there
      */
     function handleChange(field, value) {
         const target = chooseEditTarget(cv, entry.id, field, isOnlyThisCv)
         const groupKey = `${entry.id}.${field}`
         if (target === "snapshot") editCv((current) => updateSnapshotField(current, sectionId, entry.id, field, value), groupKey)
-        else if (target === "override") editCv((current) => setOverride(current, entry.id, field, value), groupKey)
+        else if (target === "override") editCv((current) => setOverride(current, entry.id, field, String(value)), groupKey)
         else editProfile((profile) => updateEntryField(profile, sectionId, entry.id, field, value), groupKey)
     }
 

@@ -15,17 +15,20 @@ const variantClasses = {
  *   variant?: "primary" | "secondary",
  *   type?: "button" | "submit",
  *   isDisabled?: boolean,
+ *   className?: string,
+ *   ...rest - any other button attribute, such as title or aria-label
  *   onClick?: () => void,
  *   children: import("react").ReactNode
  * }} props
  */
-export default function Button({ variant = "primary", type = "button", isDisabled = false, onClick, children }) {
+export default function Button({ variant = "primary", type = "button", isDisabled = false, className = "", onClick, children, ...rest }) {
     return (
         <button
+            {...rest}
             type={type}
             disabled={isDisabled}
             onClick={onClick}
-            className={`min-h-11 rounded-lg px-5 disabled:cursor-not-allowed disabled:opacity-50 ${variantClasses[variant]}`}
+            className={`min-h-11 rounded-lg px-5 disabled:cursor-not-allowed disabled:opacity-50 ${variantClasses[variant]} ${className}`}
         >
             {children}
         </button>
