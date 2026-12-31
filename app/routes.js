@@ -12,8 +12,6 @@ export default [
         index("routes/home.jsx"),
         route("templates", "routes/templates.jsx"),
         route("templates/:slug", "routes/template-detail.jsx"),
-        route("guides", "routes/guides.jsx"),
-        route("guides/:slug", "routes/guide-detail.jsx"),
         route("about", "routes/about.jsx"),
         route("privacy", "routes/privacy.jsx")
     ]),

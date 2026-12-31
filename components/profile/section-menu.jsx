@@ -1,9 +1,11 @@
 /**
  * section-menu.jsx
  * the section menu of the profile page. on wide screens it is a fixed column beside the form,
- * on phones it is a "Sections" drawer above the form that opens and closes.
+ * on phones it is a "Sections" bar that sticks to the top and opens a list over the form, closing again when an item is picked.
  * each item shows a completion dot and how many entries the section has.
  */
+
+import { useRef } from "react"
 
 /**
  * the list of menu buttons, shared by the column and the drawer
@@ -32,7 +34,7 @@ function MenuItems({ items, activeId, onPick, onAdd }) {
                                 className={`size-2 shrink-0 rounded-full border-2 ${isActive ? "border-white" : "border-accent"} ${item.isFilled ? (isActive ? "bg-white" : "bg-accent") : ""}`}
                             />
                             <span className="flex-1">{item.title}</span>
-                            <span className="text-xs">{item.label}</span>
+                            <span className="text-sm">{item.label}</span>
                         </button>
                     </li>
                 )
@@ -59,24 +61,39 @@ function MenuItems({ items, activeId, onPick, onAdd }) {
  * }} props
  */
 export default function SectionMenu({ items, activeId, onPick, onAdd }) {
+    const drawerRef = useRef(null)
+
+    // the phone drawer closes after a choice so the section it scrolled to is visible
+    const closeDrawer = () => {
+        if (drawerRef.current) drawerRef.current.open = false
+    }
     const filledCount = items.filter((item) => item.isFilled).length
     const progress = `${filledCount} of ${items.length} sections filled`
     return (
-        <nav aria-label="Profile sections" className="md:sticky md:top-4 md:w-64 md:shrink-0 md:self-start">
+        <nav aria-label="Profile sections" className="sticky top-2 z-20 md:top-4 md:w-64 md:shrink-0 md:self-start xl:w-72">
             {/* drawer on phones */}
-            <details className="rounded-xl border border-hairline bg-panel md:hidden">
+            <details
+                ref={drawerRef}
+                className="relative rounded-xl border border-hairline bg-panel md:hidden"
+            >
                 <summary className="flex min-h-12 cursor-pointer items-center px-4 font-medium">Sections, {progress}</summary>
-                <div className="p-2">
+                <div className="absolute inset-x-0 top-full mt-1 max-h-[60dvh] overflow-y-auto rounded-xl border border-hairline bg-panel p-2 shadow-lg">
                     <MenuItems
                         items={items}
                         activeId={activeId}
-                        onPick={onPick}
-                        onAdd={onAdd}
+                        onPick={(id) => {
+                            closeDrawer()
+                            onPick(id)
+                        }}
+                        onAdd={() => {
+                            closeDrawer()
+                            onAdd()
+                        }}
                     />
                 </div>
             </details>
             {/* fixed column on wide screens */}
-            <div className="hidden rounded-xl border border-hairline bg-panel p-3 md:block">
+            <div className="hidden rounded-xl border border-hairline bg-panel p-3 md:block md:max-h-[calc(100dvh-2rem)] md:overflow-y-auto">
                 <p className="px-3 pb-2 text-ink-3">{progress}</p>
                 <MenuItems
                     items={items}

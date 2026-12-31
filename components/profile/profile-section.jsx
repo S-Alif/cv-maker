@@ -22,7 +22,7 @@ export default function ProfileSection({ id, title, summaryLabel, isFilled, isOp
         <section
             id={`profile-section-${id}`}
             aria-labelledby={`profile-section-title-${id}`}
-            className="scroll-mt-4 rounded-xl border border-hairline bg-panel"
+            className="scroll-mt-20 rounded-xl md:scroll-mt-4 border border-hairline bg-panel"
         >
             {/* section heading */}
             <h2 id={`profile-section-title-${id}`} className="m-0">
@@ -39,7 +39,7 @@ export default function ProfileSection({ id, title, summaryLabel, isFilled, isOp
                     >
                         <Check size={14} />
                     </span>
-                    <span className="flex-1 text-lg font-medium">{title}</span>
+                    <span className="flex-1 font-display text-xl font-medium">{title}</span>
                     <span className="text-ink-3">{summaryLabel}</span>
                     <ChevronDown aria-hidden="true" size={20} className={isOpen ? "rotate-180" : ""} />
                 </button>

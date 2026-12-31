@@ -3,6 +3,7 @@
  * the "Data care" card of Settings: download raw data (for damaged data), remove unused photos,
  * and delete everything. deleting asks for confirmation and reloads the page afterwards.
  */
+import { Wrench } from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
 import Button from "../ui/button.jsx"
 import ConfirmDialog from "../ui/confirm-dialog.jsx"
@@ -51,7 +52,10 @@ export default function DataCareCard() {
 
     return (
         <section className="flex flex-col gap-5 rounded-xl border border-hairline bg-panel p-6">
-            <h2 className="text-lg font-semibold">Data care</h2>
+            <h2 className="flex items-center gap-2 text-lg font-semibold">
+                <Wrench aria-hidden="true" size={20} />
+                Data care
+            </h2>
             {/* raw data */}
             <div className="flex flex-col items-start gap-2">
                 <p className="text-ink-2">If the app says some saved data cannot be read, download the raw data before doing anything else. Photos are not included.</p>

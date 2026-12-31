@@ -61,7 +61,7 @@ export function ErrorBoundary({ error }) {
             {/* error message display */}
             <h1 className="text-2xl font-medium">{title}</h1>
             <p className="mt-2 text-ink-2">Your saved CVs are safe in this browser. Go back to the home page and try again.</p>
-            <a href="/" className="mt-4 inline-block font-semibold text-accent underline">Back to home</a>
+            <a href={import.meta.env.BASE_URL} className="mt-4 inline-block font-semibold text-accent underline">Back to home</a>
         </main>
     )
 }

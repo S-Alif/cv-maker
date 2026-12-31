@@ -1,8 +1,8 @@
-# openCV
+# CvMaker
 
 A free, open source CV maker that runs entirely in your browser. You fill in your details once, build as many CVs as you like, and print them to PDF. There is no account, no server and no database. Everything you enter stays on your device.
 
-openCV is free to use. If you find it offered anywhere for money, it did not come from the author. The free notice in the footer is part of the app on purpose.
+CvMaker is free to use. If you find it offered anywhere for money, it did not come from the author. The free notice in the footer is part of the app on purpose.
 
 ## Contents
 
@@ -18,6 +18,7 @@ openCV is free to use. If you find it offered anywhere for money, it did not com
 - [Hosting](#hosting)
 - [Code style](#code-style)
 - [More documentation](#more-documentation)
+- [License](#license)
 
 ## Status
 
@@ -34,8 +35,6 @@ The app is under development. What exists today:
 - Settings: storage status, backup and restore, raw data download, remove unused photos, delete all data
 - the Style tab: accent color, size and spacing, photo upload. Every template has its own fonts
 - a print test that checks PDF output
-
-More templates and the guides are not built yet.
 
 ## Requirements
 
@@ -65,8 +64,6 @@ Open `lib/constants/SITE.js` and fill in:
 | `name` | the product name. Change it here and the notice and titles follow |
 
 While `githubUrl` is empty, the notice shows "Get it on GitHub" as plain text instead of a broken link.
-
-The name "openCV" is also the name of a well known computer vision library. Pick a different name before you launch.
 
 ## Scripts
 
@@ -120,7 +117,6 @@ Public pages are prerendered to HTML so search engines can read them. App pages 
 |---|---|---|
 | Home | `/` | prerendered |
 | Templates | `/templates` and `/templates/:slug` | prerendered |
-| Guides | `/guides` and `/guides/:slug` | prerendered |
 | About | `/about` | prerendered |
 | Privacy | `/privacy` | prerendered |
 | Profile | `/app/profile` | browser only |
@@ -155,6 +151,20 @@ The interface uses Instrument Sans, and the home page headline uses Newsreader. 
 
 ## Hosting
 
+### GitHub Pages
+
+The repository has a workflow (`.github/workflows/deploy.yml`) that tests, builds and publishes the site on every push to `main`.
+
+1. Push the project to GitHub, on the `main` branch.
+2. Open the repository, then Settings, Pages. Under Build and deployment, set Source to GitHub Actions.
+3. Push a commit, or run the workflow by hand from the Actions tab. When it finishes, the site is at `https://<your-user>.github.io/<repository-name>/`.
+
+The workflow builds with `BASE_PATH` set to `/<repository-name>/`, because GitHub serves a project from that folder. With a custom domain, or a repository called `<your-user>.github.io`, remove that variable from the workflow so the site builds for the root. It also copies `__spa-fallback.html` to `404.html`, which is how GitHub Pages opens an address such as `/app/cvs/some-id` after a refresh.
+
+### Other static hosts
+
+`public/robots.txt` lets search engines index the public pages and keeps them out of `/app`. Add a `Sitemap:` line to it once `siteUrl` in `lib/constants/SITE.js` is set.
+
 The site builds to plain static files, so any static host works.
 
 1. Run `npm run build`.
@@ -178,3 +188,7 @@ The site builds to plain static files, so any static host works.
 | [docs/profile.md](docs/profile.md) | the master profile editor: how it saves, undo, text rules, and how to change the form |
 | [docs/storage.md](docs/storage.md) | what is saved in the browser, how to read and write it, and the backup file |
 | [docs/print-testing.md](docs/print-testing.md) | the PDF print test, its rules, and what to check by hand |
+
+## License
+
+MIT, see [LICENSE](LICENSE).

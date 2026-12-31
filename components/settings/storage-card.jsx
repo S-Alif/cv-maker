@@ -4,6 +4,7 @@
  * how much space is used and when the last backup was made.
  */
 import { useEffect, useState } from "react"
+import { HardDrive } from "lucide-react"
 import { META_KEYS } from "../../lib/constants/STORAGE.js"
 import { getMeta } from "../../lib/storage/meta-store.js"
 import { getStorageStatus } from "../../lib/storage/persistence.js"
@@ -28,21 +29,24 @@ export default function StorageCard() {
 
     return (
         <section className="flex flex-col gap-4 rounded-xl border border-hairline bg-panel p-6">
-            <h2 className="text-lg font-semibold">Your data</h2>
+            <h2 className="flex items-center gap-2 text-lg font-semibold">
+                <HardDrive aria-hidden="true" size={20} />
+                Your data
+            </h2>
             <p className="text-ink-2">Everything you enter is saved in this browser on this device. There is no account and nothing is sent to a server, so nobody else can recover it for you. Make backups.</p>
             {/* numbers */}
             <dl className="grid gap-4 sm:grid-cols-3">
-                <div>
+                <div className="rounded-lg bg-soft p-4">
                     <dt className="text-ink-3">Last backup</dt>
-                    <dd className="font-medium">{lastBackupAt ? new Date(lastBackupAt).toLocaleString() : "Never"}</dd>
+                    <dd className="mt-1 text-lg font-medium">{lastBackupAt ? new Date(lastBackupAt).toLocaleString() : "Never"}</dd>
                 </div>
-                <div>
+                <div className="rounded-lg bg-soft p-4">
                     <dt className="text-ink-3">Space used</dt>
-                    <dd className="font-medium">{status ? `${formatMegabytes(status.usageBytes)} of ${formatMegabytes(status.quotaBytes)}` : "Checking"}</dd>
+                    <dd className="mt-1 text-lg font-medium">{status ? `${formatMegabytes(status.usageBytes)} of ${formatMegabytes(status.quotaBytes)}` : "Checking"}</dd>
                 </div>
-                <div>
+                <div className="rounded-lg bg-soft p-4">
                     <dt className="text-ink-3">Kept by the browser</dt>
-                    <dd className="font-medium">{status ? (status.isPersistent ? "Yes" : "Not guaranteed") : "Checking"}</dd>
+                    <dd className="mt-1 text-lg font-medium">{status ? (status.isPersistent ? "Yes" : "Not guaranteed") : "Checking"}</dd>
                 </div>
             </dl>
             {status && !status.isPersistent ? (

@@ -5,6 +5,7 @@
  * everything saved in this browser. the page reloads after a restore so every screen reads the new data.
  */
 import { useId, useState } from "react"
+import { Download } from "lucide-react"
 import Button from "../ui/button.jsx"
 import ConfirmDialog from "../ui/confirm-dialog.jsx"
 import { parseBackupText, summarizeBackup } from "../../lib/storage/backup-format.js"
@@ -69,7 +70,10 @@ export default function BackupCard() {
 
     return (
         <section className="flex flex-col gap-5 rounded-xl border border-hairline bg-panel p-6">
-            <h2 className="text-lg font-semibold">Backup</h2>
+            <h2 className="flex items-center gap-2 text-lg font-semibold">
+                <Download aria-hidden="true" size={20} />
+                Backup
+            </h2>
             {/* download */}
             <div className="flex flex-col items-start gap-2">
                 <p className="text-ink-2">One file with your master profile, every CV and your photos.</p>

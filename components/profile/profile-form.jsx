@@ -114,14 +114,19 @@ export default function ProfileForm({ showTitle = true }) {
             />
             {/* profile content */}
             <div className="flex min-w-0 flex-1 flex-col gap-4">
-                {showTitle ? (
-                    <div>
-                        <h1 className="m-0 font-display text-4xl font-medium">Master profile</h1>
-                        <p className="mt-1 text-ink-2">Fill this in once. Your CVs pick from it, and changes here update every linked CV.</p>
-                    </div>
-                ) : null}
                 <StorageNotices />
-                <ProfileToolbar />
+                {/* title and toolbar, side by side on wide screens */}
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+                    {showTitle ? (
+                        <div>
+                            <h1 className="m-0 font-display text-4xl font-medium">Master profile</h1>
+                            <p className="mt-1 text-ink-2">Fill this in once. Your CVs pick from it, and changes here update every linked CV.</p>
+                        </div>
+                    ) : null}
+                    <div className="lg:min-w-96 lg:flex-1 lg:max-w-xl">
+                        <ProfileToolbar />
+                    </div>
+                </div>
                 {sections.map((section, index) => (
                     <ProfileSection
                         key={section.id}

@@ -12,8 +12,6 @@ The pages anyone can open without using the editor. They are prerendered to HTML
 | About | `/about` | `app/routes/about.jsx` |
 | Privacy | `/privacy` | `app/routes/privacy.jsx` |
 
-Guides (`/guides`, `/guides/:slug`) are not written yet.
-
 ## Shared pieces
 
 | Path | What it is |

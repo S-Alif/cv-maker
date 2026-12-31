@@ -9,7 +9,7 @@ The master profile is where a person enters every detail once. CVs pick from it.
 | `components/profile/profile-provider.jsx` | loads the profile, keeps it in state, autosaves. `useProfile()` gives access |
 | `components/profile/profile-form.jsx` | the editor: menu, sections, add your own section |
 | `components/profile/profile-dialog.jsx` | the same editor as a dialog, for use over other screens |
-| `components/profile/section-menu.jsx` | section menu with completion dots. A fixed column on wide screens, a drawer on phones |
+| `components/profile/section-menu.jsx` | section menu with completion dots. A sticky column on wide screens (it scrolls on its own if the window is short). On phones a "Sections" bar sticks to the top and opens the list over the form, closing when you pick a section |
 | `components/profile/profile-section.jsx` | one collapsible section |
 | `components/profile/section-entries.jsx` | the entries of a section: add, move, delete |
 | `components/profile/entry-fields.jsx` | the input fields of one entry |

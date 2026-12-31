@@ -1,6 +1,6 @@
 /**
  * public-layout.jsx
- * shell for the public pages (home, templates, guides, about, privacy): header, content, footer with the free notice.
+ * shell for the public pages (home, templates, about, privacy): header, content, footer with the free notice.
  * uses the warm color ramp from the design.
  */
 import { Link, NavLink, Outlet } from "react-router"
@@ -11,7 +11,6 @@ import FreeNotice from "./free-notice.jsx"
 // header menu items
 const menuItems = [
     { label: "Templates", to: ROUTES.templates },
-    { label: "Guides", to: ROUTES.guides },
     { label: "Privacy", to: ROUTES.privacy }
 ]
 

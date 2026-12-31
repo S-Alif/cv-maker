@@ -7,7 +7,7 @@ import { ROUTES, PRERENDER_PATHS } from "../lib/constants/ROUTES.js"
 test("free notice text and link label are the agreed wording", () => {
     assert.equal(
         `${SITE.noticeText} ${SITE.noticeLinkLabel}`,
-        "openCV is free and open source, built by MD. Shahariar Alif. You never need to pay to use it. Get it on GitHub"
+        "CvMaker is free and open source, built by MD. Shahariar Alif. You never need to pay to use it. Get it on GitHub"
     )
 })
 
